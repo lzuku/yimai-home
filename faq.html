@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="了解壹脉销客电子名片的创建、分享、内容管理、联系人跟进及团队使用等常见问题。">
+  <title>常见问题 · 壹脉销客</title>
+  <style>
+    :root {
+      --navy: #092c7e;
+      --navy-deep: #071c51;
+      --blue: #2759d6;
+      --ink: #122040;
+      --muted: #58677f;
+      --paper: #f4f6fb;
+      --white: #fff;
+      --line: #dfe5f1;
+      --ice: #e8efff;
+      --content-width: 1180px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+    button { font: inherit; }
+    :focus-visible { outline: 3px solid #688ff6; outline-offset: 4px; }
+    ::selection { background: #cad9ff; color: var(--navy-deep); }
+    .skip-link { position: absolute; left: 20px; top: -60px; z-index: 30; padding: 12px 18px; background: var(--white); border-radius: 12px; }
+    .skip-link:focus { top: 12px; }
+    .wrap { width: min(calc(100% - 48px), 1320px); margin-inline: auto; }
+
+    .site-header { position: sticky; top: 0; z-index: 20; background: rgba(244,246,251,.94); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(223,229,241,.7); }
+    .header-inner { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; flex-shrink: 0; }
+    .brand-mark { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; background: var(--navy); color: white; font-size: 22px; font-weight: 800; line-height: 1; letter-spacing: -.1em; padding-right: 3px; }
+    .brand-name { font-weight: 800; color: var(--navy); font-size: 21px; letter-spacing: -.06em; white-space: nowrap; }
+    .brand-name small { display: block; font-size: 9px; font-weight: 600; letter-spacing: .21em; color: #61739a; margin-top: 1px; }
+    .desktop-nav { display: flex; align-items: center; gap: clamp(18px, 2.5vw, 38px); margin-left: auto; }
+    .desktop-nav a, .footer-links a { color: #455470; font-size: 14px; font-weight: 600; transition: color .2s ease; }
+    .desktop-nav a:hover, .footer-links a:hover { color: var(--blue); }
+    .desktop-nav a[aria-current="page"] { color: var(--navy); }
+    .header-cta, .back-link { min-height: 44px; padding: 0 19px; border-radius: 100px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: var(--navy); color: var(--white); font-size: 13px; font-weight: 700; transition: background .2s ease, transform .2s ease; }
+    .header-cta:hover, .back-link:hover { background: #1644aa; transform: translateY(-2px); }
+    .header-cta:active, .back-link:active { transform: translateY(0); }
+    .arrow { font-size: 19px; line-height: 1; font-family: Arial, sans-serif; font-weight: 400; }
+    .mobile-nav { display: none; }
+
+    .faq-hero { min-height: 370px; padding: 78px 24px 110px; text-align: center; background: #dfe9fb; }
+    .eyebrow { color: var(--blue); font-size: 12px; font-weight: 800; letter-spacing: .2em; }
+    .faq-hero h1 { margin: 15px 0 16px; color: var(--navy-deep); font-size: clamp(44px, 5vw, 70px); line-height: 1.22; letter-spacing: -.025em; }
+    .faq-hero p { max-width: 640px; margin: 0 auto; color: #506079; font-size: 17px; line-height: 1.85; }
+    .faq-panel { position: relative; margin-top: -44px; padding: 72px max(24px, calc((100% - var(--content-width)) / 2)) 100px; border-radius: 52px 52px 0 0; background: var(--white); }
+    .faq-intro { max-width: var(--content-width); margin: 0 auto 52px; padding: 0 0 29px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 15px; line-height: 1.8; }
+    .faq-group { display: grid; grid-template-columns: minmax(210px, .7fr) minmax(0, 1.3fr); gap: clamp(30px, 6vw, 100px); max-width: var(--content-width); margin-inline: auto; padding: 0 0 62px; scroll-margin-top: 110px; }
+    .faq-group + .faq-group { border-top: 1px solid var(--line); padding-top: 64px; }
+    .faq-group:last-of-type { padding-bottom: 0; }
+    .group-heading { padding-top: 9px; }
+    .group-number { display: block; margin-bottom: 17px; color: var(--blue); font-family: Arial, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .14em; }
+    .group-heading h2 { margin: 0; color: var(--navy-deep); font-size: clamp(26px, 2.6vw, 37px); line-height: 1.35; letter-spacing: -.02em; }
+    .group-heading p { max-width: 260px; margin: 14px 0 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
+    .question-list { min-width: 0; border-top: 1px solid var(--line); }
+    .question-list details { border-bottom: 1px solid var(--line); }
+    .question-list summary { display: flex; align-items: center; justify-content: space-between; gap: 22px; min-height: 78px; padding: 18px 0; color: var(--ink); font-size: 17px; font-weight: 700; line-height: 1.55; list-style: none; cursor: pointer; }
+    .question-list summary::-webkit-details-marker { display: none; }
+    .question-list summary::after { content: "+"; flex: none; display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid #d4deef; border-radius: 50%; color: var(--navy); font-family: Arial, sans-serif; font-size: 21px; font-weight: 400; line-height: 1; transition: background .2s ease, color .2s ease; }
+    .question-list summary:hover { color: var(--blue); }
+    .question-list details[open] summary::after { content: "−"; background: var(--navy); color: var(--white); border-color: var(--navy); }
+    .question-list p { max-width: 650px; margin: -2px 54px 27px 0; color: var(--muted); font-size: 15px; line-height: 1.9; overflow-wrap: anywhere; }
+    .question-list p a { color: var(--navy); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+    .question-list p a:hover { color: var(--blue); }
+
+    .faq-end { padding: 80px max(24px, calc((100% - var(--content-width)) / 2)); background: #e7eefb; }
+    .faq-end-inner { max-width: var(--content-width); margin-inline: auto; padding: 54px 60px; border: 1px solid #cfddf4; border-radius: 32px; background: linear-gradient(110deg, #f7faff 0%, #eaf2ff 65%, #d7e5fa 100%); box-shadow: 0 18px 42px rgba(9,44,126,.09); }
+    .faq-end h2 { margin: 0 0 12px; color: var(--navy-deep); font-size: clamp(30px, 3vw, 43px); line-height: 1.35; }
+    .faq-end p { max-width: 650px; margin: 0 0 24px; color: #506079; font-size: 15px; line-height: 1.8; }
+    .faq-end .back-link { min-height: 52px; padding-inline: 24px; font-size: 14px; }
+    .footer { padding: 70px 5px 36px; }
+    .footer-main { display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; }
+    .footer .brand-name { font-size: 24px; }
+    .footer-slogan { margin: 27px 0 0; color: #4a5a76; line-height: 1.75; font-size: 17px; font-weight: 600; }
+    .footer-links { display: flex; gap: clamp(45px, 7vw, 100px); }
+    .footer-links strong { display: block; margin-bottom: 20px; color: var(--navy-deep); font-size: 13px; }
+    .footer-links a { display: block; margin-top: 15px; font-weight: 400; }
+    .footer-bottom { border-top: 1px solid var(--line); margin-top: 62px; padding-top: 23px; display: flex; justify-content: space-between; gap: 16px; color: #7c899d; font-size: 12px; line-height: 1.6; }
+
+    @media (max-width: 760px) {
+      .wrap { width: min(calc(100% - 32px), 1320px); }
+      .header-inner { min-height: 68px; }
+      .desktop-nav, .header-cta { display: none; }
+      .mobile-nav { display: block; margin-left: auto; position: relative; }
+      .mobile-nav summary { list-style: none; cursor: pointer; min-width: 44px; min-height: 44px; display: grid; place-items: center; border: 1px solid #d6dfef; border-radius: 12px; color: var(--navy); font-size: 22px; line-height: 1; }
+      .mobile-nav summary::-webkit-details-marker { display: none; }
+      .mobile-nav summary::before { content: "☰"; }
+      .mobile-nav[open] summary::before { content: "×"; }
+      .mobile-nav-content { position: absolute; right: 0; top: 54px; width: min(300px, calc(100vw - 32px)); padding: 14px; background: var(--white); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 20px 35px rgba(7,28,81,.14); }
+      .mobile-nav-content a { display: block; padding: 13px 12px; font-size: 15px; font-weight: 600; border-radius: 8px; }
+      .mobile-nav-content a:hover { background: var(--ice); }
+      .faq-hero { min-height: 300px; padding: 64px 24px 100px; }
+      .faq-hero p { font-size: 15px; }
+      .faq-panel { margin-top: -28px; padding: 46px 20px 72px; border-radius: 30px 30px 0 0; }
+      .faq-intro { margin-bottom: 38px; }
+      .faq-group { display: block; padding-bottom: 42px; scroll-margin-top: 82px; }
+      .faq-group + .faq-group { padding-top: 42px; }
+      .group-heading { padding: 0 0 24px; }
+      .group-number { margin-bottom: 10px; }
+      .group-heading p { max-width: none; margin-top: 8px; }
+      .question-list summary { min-height: 68px; font-size: 16px; }
+      .faq-end { padding: 56px 20px; }
+      .faq-end-inner { padding: 40px 32px; border-radius: 26px; }
+      .footer-main { display: block; }
+      .footer-links { margin-top: 42px; gap: 50px; }
+    }
+    @media (max-width: 420px) {
+      .faq-hero h1 { font-size: 42px; }
+      .question-list summary { gap: 12px; font-size: 15px; }
+      .question-list p { margin-right: 0; }
+      .faq-end-inner { padding-inline: 24px; }
+      .footer-links { gap: 26px; flex-wrap: wrap; }
+      .footer-bottom { display: block; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳转到正文</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="壹脉销客，返回首页"><span class="brand-mark" aria-hidden="true">壹</span><span class="brand-name">壹脉销客<small>让相遇有下文</small></span></a>
+      <nav class="desktop-nav" aria-label="主导航">
+        <a href="index.html#features">产品亮点</a>
+        <a href="index.html#scenes">真实场景</a>
+        <a href="stories.html">客户故事</a>
+        <a href="faq.html" aria-current="page">常见问题</a>
+      </nav>
+      <a class="header-cta" href="index.html">返回首页 <span class="arrow" aria-hidden="true">↗</span></a>
+      <details class="mobile-nav">
+        <summary aria-label="导航菜单"></summary>
+        <nav class="mobile-nav-content" aria-label="移动端导航">
+          <a href="index.html#features">产品亮点</a>
+          <a href="index.html#scenes">真实场景</a>
+          <a href="stories.html">客户故事</a>
+          <a href="faq.html" aria-current="page">常见问题</a>
+          <a href="index.html">返回首页</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="faq-hero" aria-labelledby="page-title">
+      <span class="eyebrow">HELP CENTER / 壹脉销客</span>
+      <h1 id="page-title">常见问题</h1>
+      <p>从第一张电子名片，到每一次后续联系。<br>你想了解的，我们在这里慢慢说清楚。</p>
+    </section>
+    <div class="faq-panel">
+      <p class="faq-intro">按主题浏览问题，点击任意问题即可展开解答。以下内容基于当前官网 Demo 的产品介绍整理，具体功能、服务及规则请以正式上线信息为准。</p>
+
+      <section class="faq-group" id="getting-started" aria-labelledby="getting-started-title">
+        <div class="group-heading"><span class="group-number">01 / GETTING STARTED</span><h2 id="getting-started-title">开始使用</h2><p>从认识壹脉，到制作第一张名片。</p></div>
+        <div class="question-list">
+          <details><summary>什么是壹脉电子名片？</summary><p>它是一张可以在手机上展示与分享的名片。除了联系方式，你还可以通过名片介绍自己，让一次见面成为下一次联系的起点。</p></details>
+          <details><summary>我不太懂技术，也能设置好吗？</summary><p>可以。从填写基本信息开始制作名片；如果需要设计或配置上的帮助，可以联系服务团队。当前官网 Demo 尚未接入注册和客服入口。</p></details>
+          <details><summary>如何开始创建电子名片？</summary><p>首页展示的是填写资料、选择展示方式并分享名片的使用流程。当前页面为视觉 Demo，创建入口尚未接入；正式开通方式请以上线版本为准。</p></details>
+        </div>
+      </section>
+
+      <section class="faq-group" id="sharing" aria-labelledby="sharing-title">
+        <div class="group-heading"><span class="group-number">02 / SHARING</span><h2 id="sharing-title">分享与查看</h2><p>见面时，如何自然地交换联系方式。</p></div>
+        <div class="question-list">
+          <details><summary>对方需要安装应用才能查看吗？</summary><p>目前的设计方案支持通过二维码分享名片，对方使用手机扫码即可查看。具体的小程序入口和设备兼容方式，请以正式产品的实际功能为准。</p></details>
+          <details><summary>我可以面对面分享名片吗？</summary><p>可以。首页展示了两部手机扫码交换电子名片的场景，也规划了纸质名片扫描和手表二维码展示的使用方式；实际支持范围请以正式产品为准。</p></details>
+          <details><summary>没有纸质名片，还能交换联系方式吗？</summary><p>电子名片的设计初衷，就是让你无需临时寻找纸片，也能通过手机展示自己的信息并完成分享。</p></details>
+          <details><summary>对方如何保存我的联系方式？</summary><p>首页方案包含“一键保存到联系人”的使用体验。实际保存步骤可能随手机系统和浏览方式有所不同，以上线后的页面提示为准。</p></details>
+        </div>
+      </section>
+
+      <section class="faq-group" id="card-content" aria-labelledby="card-content-title">
+        <div class="group-heading"><span class="group-number">03 / YOUR CARD</span><h2 id="card-content-title">内容与展示</h2><p>让名片更像你，也始终跟得上变化。</p></div>
+        <div class="question-list">
+          <details><summary>电子名片和传统名片有什么不同？</summary><p>纸质名片完成一次交换；电子名片还可以展示更多内容、更新信息，并为后续联系留下线索。不必反复印刷，也更容易在手机里找回那次相遇。</p></details>
+          <details><summary>名片上的信息可以修改吗？</summary><p>首页方案将“随时更新”作为电子名片的亮点：联系方式或介绍发生变化时，可调整展示内容。具体编辑方式以上线版本为准。</p></details>
+          <details><summary>可以选择不同的名片样式吗？</summary><p>首页展示了多种名片模板与版式调整的产品方向，希望每个人都能用适合自己的方式介绍自己。模板数量和可调整的项目请以正式产品为准。</p></details>
+        </div>
+      </section>
+
+      <section class="faq-group" id="contacts" aria-labelledby="contacts-title">
+        <div class="group-heading"><span class="group-number">04 / FOLLOW UP</span><h2 id="contacts-title">联系人与跟进</h2><p>交换名片以后，让对话继续发生。</p></div>
+        <div class="question-list">
+          <details><summary>电子名片如何帮助我跟进客户？</summary><p>在首页展示的使用场景中，名片分享与联系人管理、互动记录相连，方便你回顾一次见面的线索，并安排下一次沟通。</p></details>
+          <details><summary>可以知道谁看过我的名片吗？</summary><p>首页介绍了访客记录和行为洞察的产品方向，帮助你了解谁关注过名片，以及他们感兴趣的内容。具体可查看的数据范围和展示方式，以正式产品为准。</p></details>
+          <details><summary>联系人信息可以集中管理吗？</summary><p>首页方案包含集中管理联系人与跟进记录的能力，让初次相遇不再散落在纸片或记忆里。实际管理方式请以正式版本为准。</p></details>
+        </div>
+      </section>
+
+      <section class="faq-group" id="teams" aria-labelledby="teams-title">
+        <div class="group-heading"><span class="group-number">05 / FOR TEAMS</span><h2 id="teams-title">团队与 CRM</h2><p>让人与机会的联系，在团队中有迹可循。</p></div>
+        <div class="question-list">
+          <details><summary>它能和 CRM 一起使用吗？</summary><p>首页方案包含壹脉 CRM 的联系人管理与跟进能力，便于团队把新认识的人纳入后续工作。与其他 CRM 的对接范围，需要根据正式产品能力确认。</p></details>
+          <details><summary>团队使用和个人使用有什么不同？</summary><p>个人使用更关注如何展示自己、交换联系方式；团队方案还关注联系人留存、互动记录和销售进展，让后续跟进更有条理。具体团队功能以正式产品为准。</p></details>
+          <details><summary>能查看活动或销售的转化表现吗？</summary><p>首页展示了梳理销售进展与活动转化表现的产品方向。数据口径、统计范围及展示形式，需要以实际开放的功能为准。</p></details>
+        </div>
+      </section>
+
+      <section class="faq-group" id="pricing-support" aria-labelledby="pricing-support-title">
+        <div class="group-heading"><span class="group-number">06 / SUPPORT</span><h2 id="pricing-support-title">费用与帮助</h2><p>关于体验方式，以及需要帮助的时候。</p></div>
+        <div class="question-list">
+          <details><summary>现在可以免费试用吗？</summary><p>当前首页中的“免费试用”和“免费创建名片”按钮仅用于视觉演示，注册入口尚未接入。可用版本、试用方式和开放时间请以正式公告为准。</p></details>
+          <details><summary>壹脉电子名片如何收费？</summary><p>这个官网 Demo 尚未提供可核实的价格、套餐或计费规则。请不要依据演示按钮判断收费方式，正式价格以产品发布信息为准。</p></details>
+          <details><summary>遇到使用问题，可以从哪里获得帮助？</summary><p>可以先在本页查找相关问题。首页规划了在线聊天入口，但目前尚未接入；正式服务渠道请以产品上线后的说明为准。</p></details>
+        </div>
+      </section>
+
+      <section class="faq-group" id="more-questions" aria-labelledby="more-questions-title">
+        <div class="group-heading"><span class="group-number">07 / GOOD TO KNOW</span><h2 id="more-questions-title">更多你关心的事</h2><p>关于设备、信息与真实使用边界。</p></div>
+        <div class="question-list">
+          <details><summary>哪些手机或设备可以使用？</summary><p>首页展示了手机扫码和智能手表二维码等场景；不同设备、系统和浏览方式的实际兼容范围尚未在 Demo 中确认，请以正式产品说明为准。</p></details>
+          <details><summary>我的联系人和访问数据会如何处理？</summary><p>涉及个人信息、访问记录和团队数据的收集、使用与保存，应以正式产品的隐私政策和功能说明为准。当前视觉 Demo 不提供数据处理承诺。</p></details>
+        </div>
+      </section>
+    </div>
+
+    <section class="faq-end" aria-labelledby="faq-end-title"><div class="faq-end-inner">
+      <h2 id="faq-end-title">好的关系，值得多了解一点。</h2>
+      <p>回到首页，看看壹脉如何把一次见面，变成下一次对话的开始。</p>
+      <a class="back-link" href="index.html">返回首页 <span class="arrow" aria-hidden="true">↗</span></a>
+    </div></section>
+  </main>
+
+  <footer class="wrap footer">
+    <div class="footer-main"><div><a class="brand" href="index.html" aria-label="壹脉销客，返回首页"><span class="brand-mark" aria-hidden="true">壹</span><span class="brand-name">壹脉销客<small>让相遇有下文</small></span></a><p class="footer-slogan">让每一次相遇，<br>都成为下一段关系的开始。</p></div><div class="footer-links"><div><strong>探索壹脉</strong><a href="index.html#features">产品亮点</a><a href="index.html#scenes">使用场景</a><a href="stories.html">客户故事</a></div><div><strong>了解更多</strong><a href="faq.html" aria-current="page">常见问题</a><a href="index.html#start">开始体验</a></div></div></div>
+    <div class="footer-bottom"><span>© 2026 壹脉销客 · 官网视觉 Demo</span><span>具体功能、价格与服务信息以正式上线版本为准。</span></div>
+  </footer>
+</body>
+</html>

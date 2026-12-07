@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="壹脉销客官网首页视觉演示：让每一次相遇，都成为下一段关系的开始。">
+  <title>壹脉销客 · 让相遇有下文</title>
+  <style>
+    :root {
+      --navy: #092c7e;
+      --navy-deep: #071c51;
+      --blue: #2759d6;
+      --ink: #122040;
+      --muted: #58677f;
+      --paper: #f4f6fb;
+      --white: #fff;
+      --line: #dfe5f1;
+      --ice: #e8efff;
+      --radius: 52px;
+      --max-width: 1320px;
+      --content-width: 1180px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { font: inherit; }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 3px solid #688ff6; outline-offset: 4px; }
+    ::selection { background: #cad9ff; color: var(--navy-deep); }
+    .skip-link { position: absolute; left: 20px; top: -60px; z-index: 30; padding: 12px 18px; background: var(--white); border-radius: 12px; }
+    .skip-link:focus { top: 12px; }
+    .wrap { width: min(calc(100% - 48px), var(--max-width)); margin-inline: auto; }
+    .section { scroll-margin-top: 98px; }
+    main > .wrap { width: 100%; max-width: none; }
+    main > .wrap > .section, .cases { position: relative; overflow: hidden; border-radius: var(--radius) var(--radius) 0 0; margin: -44px 0 0; }
+    main > .wrap > .hero { margin-top: 0; z-index: 1; }
+    .scene-section { z-index: 2; }
+    .features { position: relative; z-index: 3; margin-top: -44px; scroll-margin-top: 98px; }
+    .cases { z-index: 4; }
+    .faq { z-index: 5; }
+    .closing { z-index: 6; }
+    .section-heading { font-size: clamp(34px, 4vw, 58px); line-height: 1.32; letter-spacing: -.02em; margin: 0; font-weight: 700; }
+    .section-intro { color: var(--muted); line-height: 1.85; margin: 16px 0 0; font-size: 16px; }
+    .btn { min-height: 52px; padding: 0 24px; border: 1px solid transparent; border-radius: 100px; display: inline-flex; align-items: center; justify-content: center; gap: 24px; font-size: 14px; font-weight: 700; cursor: pointer; transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: translateY(0); }
+    .btn-primary { background: var(--navy); color: var(--white); }
+    .btn-primary:hover { background: #1644aa; }
+    .btn-outline { border-color: #7b90b8; background: transparent; color: var(--navy); }
+    .btn-outline:hover { border-color: var(--navy); background: #f5f8ff; }
+    .btn-light { background: var(--white); color: var(--navy); }
+    .btn-light:hover { background: #e8efff; }
+    .arrow { font-size: 19px; line-height: 1; font-family: Arial, sans-serif; font-weight: 400; }
+
+    .site-header { position: sticky; top: 0; z-index: 20; background: rgba(244, 246, 251, .94); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(223, 229, 241, .7); }
+    .header-inner { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; flex-shrink: 0; }
+    .brand-mark { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; background: var(--navy); color: white; font-size: 22px; font-weight: 800; line-height: 1; letter-spacing: -.1em; padding-right: 3px; }
+    .brand-name { font-weight: 800; color: var(--navy); font-size: 21px; letter-spacing: -.06em; white-space: nowrap; }
+    .brand-name small { display: block; font-size: 9px; font-weight: 600; letter-spacing: .21em; color: #61739a; margin-top: 1px; }
+    .desktop-nav { display: flex; align-items: center; gap: clamp(18px, 2.5vw, 38px); margin-left: auto; }
+    .desktop-nav a, .footer-links a { color: #455470; font-size: 14px; font-weight: 600; transition: color .2s ease; }
+    .desktop-nav a:hover, .footer-links a:hover { color: var(--blue); }
+    .header-cta { min-height: 44px; padding-inline: 19px; font-size: 13px; gap: 10px; }
+    .mobile-nav { display: none; }
+
+    .hero { display: grid; grid-template-columns: 3fr 2fr; grid-template-rows: 1fr auto; min-height: max(760px, calc(100svh - 82px)); padding-inline: max(32px, calc((100% - 1280px) / 2)); background: #dfe9fb; }
+    .hero-copy { padding: clamp(50px, 7vw, 106px) 32px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
+    .hero h1 { font-size: clamp(42px, 4.2vw, 64px); line-height: 1.3; letter-spacing: -.02em; color: var(--navy-deep); font-weight: 700; margin: 0 0 26px; }
+    .hero h1 span { color: var(--blue); }
+    .hero-text { max-width: 520px; color: #506079; font-size: 17px; line-height: 1.95; margin: 0; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+    .hero-note { display: flex; align-items: center; gap: 12px; margin-top: 58px; color: #77849a; font-size: 12px; letter-spacing: .03em; }
+    .hero-note::before { content: ""; width: 27px; height: 1px; background: #aab7cb; }
+    .hero-art { position: relative; min-height: 560px; background: transparent; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 32px; }
+    .hero-art::before, .hero-art::after { content: ""; position: absolute; width: 600px; height: 600px; border: 1px solid rgba(255,255,255,.55); border-radius: 50%; pointer-events: none; }
+    .hero-art::before { top: -320px; right: -250px; }
+    .hero-art::after { bottom: -350px; left: -240px; }
+
+    .hero-illustration { display: block; position: relative; z-index: 1; width: min(100%, 550px); height: auto; aspect-ratio: 11 / 9; object-fit: contain; }
+
+    .proofbar { grid-column: 1 / -1; width: 100%; padding: 0 32px 74px; text-align: center; }
+    .proof-label { margin: 0 0 16px; color: #4d6080; font-size: 14px; line-height: 1.5; }
+    .proof-label strong { color: #263c64; font-weight: 600; }
+    .proof-row { --proof-fade: 48px; display: flex; align-items: center; width: 100%; padding: 16px 0 2px; border-top: 1px solid rgba(9,44,126,.16); overflow-x: clip; overflow-y: visible; -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--proof-fade), #000 calc(100% - var(--proof-fade)), transparent); mask-image: linear-gradient(90deg, transparent, #000 var(--proof-fade), #000 calc(100% - var(--proof-fade)), transparent); }
+    .proof-track { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-around; gap: 40px; min-width: 100%; margin: 0; padding: 0 40px 0 0; list-style: none; animation: proof-drift 48s linear infinite; }
+    .proof-track li { display: flex; align-items: center; }
+    .proof-co { color: #30415f; font-family: Arial, "Microsoft YaHei", sans-serif; font-size: 15px; font-weight: 600; line-height: 20px; letter-spacing: .02em; white-space: nowrap; }
+    .proof-row:hover .proof-track { animation-play-state: paused; }
+    .proof-row:focus-within { overflow-x: auto; scroll-padding-inline: 28px; scrollbar-width: none; -webkit-mask-image: none; mask-image: none; }
+    .proof-row:focus-within::-webkit-scrollbar { display: none; }
+    .proof-row:focus-within .proof-track { animation: none; }
+    @keyframes proof-drift { from { transform: translateX(var(--proof-fade)); } to { transform: translateX(calc(-100% + var(--proof-fade))); } }
+
+    .scene-section { min-height: max(720px, calc(100svh - 36px)); background: #fffdfa; color: var(--ink); padding: clamp(32px, 3.3vw, 48px) max(20px, calc((100% - var(--content-width)) / 2)); display: flex; flex-direction: column; justify-content: center; }
+    .scene-head { width: min(100%, var(--content-width)); margin-inline: auto; display: flex; justify-content: space-between; align-items: end; gap: 32px; margin-bottom: 28px; }
+    .scene-head .section-heading { max-width: 720px; margin-top: 0; font-size: clamp(34px, 3.6vw, 52px); }
+    .scene-head p { max-width: 260px; line-height: 1.8; font-size: 14px; color: var(--muted); margin: 0 0 7px; }
+    .scene-video { position: relative; width: min(100%, var(--content-width)); margin-inline: auto; aspect-ratio: 16 / 9; border-radius: 32px; background: #102f77; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #c0d1f5; border: 1px solid #31539d; }
+    .scene-video::before { content: ""; position: absolute; width: 220px; height: 220px; border: 1px dashed #4a6db4; border-radius: 50%; background: rgba(255,255,255,.03); }
+    .scene-video > * { position: relative; }
+    .scene-video .play-mark { width: 76px; height: 76px; margin-bottom: 22px; border-radius: 50%; background: #ffffff; display: grid; place-items: center; box-shadow: 0 16px 35px rgba(0,0,0,.18); }
+    .scene-video .play-mark::before { content: ""; width: 0; height: 0; margin-left: 6px; border-top: 11px solid transparent; border-bottom: 11px solid transparent; border-left: 17px solid var(--navy); }
+    .scene-video strong { color: var(--white); font-size: 18px; letter-spacing: .04em; }
+    .scene-video small { margin-top: 12px; font-size: 13px; letter-spacing: .08em; }
+    .scene-timestamps { width: min(100%, var(--content-width)); margin: 22px auto 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; color: #425a87; font-size: 12px; line-height: 1.7; }
+    .scene-timestamps span { padding-top: 13px; border-top: 1px solid #d4dfef; }
+    .scene-timestamps b { display: block; margin-bottom: 4px; color: var(--blue); font-size: 10px; letter-spacing: .12em; }
+    .scene-foot { width: min(100%, var(--content-width)); margin: 18px auto 0; color: #6f7d94; font-size: 12px; line-height: 1.7; }
+
+    .features { padding: 0 0 80px; background: #fffdfa; }
+    .feature-head { min-height: 340px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 16px; margin: 0; padding: 64px max(20px, calc((100% - var(--content-width)) / 2)); background: #fffdfa; border-radius: var(--radius) var(--radius) 0 0; text-align: center; }
+    .feature-head > div { max-width: 720px; }
+    .feature-head .section-heading { max-width: 720px; font-size: clamp(32px, 3.4vw, 48px); }
+    .feature-head .section-intro { max-width: 650px; margin: 0; }
+    .feature-list { width: min(calc(100% - 40px), var(--content-width)); margin-inline: auto; padding-top: 20px; display: grid; gap: 20px; }
+    .feature-card { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; min-height: 520px; margin: 0; padding: 36px 40px; background: #d4e1f8; border: 1px solid rgba(9,44,126,.08); border-radius: 32px; overflow: hidden; }
+    .feature-card:nth-child(1) { z-index: 1; }
+    .feature-card:nth-child(2) { z-index: 2; background: #d5eae4; }
+    .feature-card:nth-child(3) { z-index: 3; background: #e5dbf2; }
+    .feature-card:nth-child(4) { z-index: 4; background: #d3dff3; }
+    .feature-copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 0; }
+
+    .feature-copy h3 { max-width: 520px; font-size: clamp(30px, 3vw, 47px); line-height: 1.38; letter-spacing: -.02em; color: var(--navy-deep); margin: 0 0 22px; }
+    .feature-copy p { max-width: 475px; color: #58677f; font-size: 16px; line-height: 1.9; margin: 0; }
+    .feature-points { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 10px; }
+    .feature-points li { display: flex; align-items: flex-start; gap: 12px; color: #354866; font-size: 14px; line-height: 1.65; }
+    .feature-points li::before { content: "✓"; flex: none; display: grid; place-items: center; width: 19px; height: 19px; margin-top: 2px; border-radius: 50%; background: #e0eafd; color: var(--navy); font-weight: 800; font-size: 12px; }
+    .feature-art { position: relative; margin: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; min-height: 340px; background: transparent; }
+    .feature-art::before { content: ""; position: absolute; width: 78%; height: 68%; border: 1px solid rgba(255,255,255,.72); border-radius: 28px; transform: rotate(-8deg); }
+    .feature-art-label { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; width: min(75%, 280px); color: #395792; font-size: 13px; font-weight: 700; letter-spacing: .06em; }
+    .feature-art-label::before { content: ""; width: 100%; aspect-ratio: 1.5; border: 1px dashed #98b1df; border-radius: 20px; background: rgba(255,255,255,.22); }
+    .feature-card:nth-child(2) .feature-art-label { color: #426f68; }
+    .feature-card:nth-child(2) .feature-art-label::before { border-color: #9dc8bf; }
+    .feature-card:nth-child(3) .feature-art-label { color: #705a90; }
+    .feature-card:nth-child(3) .feature-art-label::before { border-color: #c4aedb; }
+    .feature-card:nth-child(even) .feature-copy { order: 2; }
+    .feature-card:nth-child(even) .feature-art { order: 1; }
+
+    .cases { min-height: max(720px, calc(100svh - 40px)); padding: 64px max(20px, calc((100% - var(--content-width)) / 2)); background: #dce6f8; display: flex; flex-direction: column; justify-content: center; }
+    .cases-head { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin: 0 5px 32px; }
+    .cases-head .section-heading { max-width: 740px; }
+    .cases-head p { max-width: 360px; color: var(--muted); line-height: 1.85; margin: 0 0 6px; }
+    .case-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .case-card { display: flex; flex-direction: column; min-width: 0; min-height: 465px; padding: 28px; background: var(--white); border: 1px solid var(--line); border-radius: 24px; }
+    .case-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--ink); font-size: 15px; font-weight: 700; }
+    .sample-tag { color: #61718c; border: 1px solid #dce4f1; border-radius: 50px; padding: 6px 10px; font-size: 11px; white-space: nowrap; font-weight: 600; }
+    .case-quote { min-height: 78px; color: var(--muted); font-size: 14px; line-height: 1.8; margin: 18px 0 22px; }
+    .case-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .case-metrics--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .case-metric { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 6px; min-width: 0; min-height: 100px; padding: 10px 8px; background: #f7f9fc; border: 1px solid #dfe6f0; border-radius: 14px; }
+    .case-metric strong { color: var(--navy-deep); font-family: Arial, "Microsoft YaHei", sans-serif; font-size: clamp(18px, 1.7vw, 24px); font-weight: 700; letter-spacing: -.04em; line-height: 1.1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .case-metric--money strong { font-size: clamp(14px, 1.3vw, 18px); }
+    .case-metric span { color: #52617a; font-size: 12px; line-height: 1.4; }
+    .case-bottom { display: flex; align-items: flex-start; flex-direction: column; gap: 12px; margin-top: auto; padding-top: 18px; border-top: 1px solid var(--line); }
+    .case-person { display: flex; gap: 11px; align-items: center; }
+    .avatar { width: 38px; height: 38px; border-radius: 50%; background: #d9e5fb; color: var(--navy); display: grid; place-items: center; font-weight: 700; font-size: 13px; }
+    .case-person strong { display: block; font-size: 13px; color: #293d60; }
+    .case-person small { display: block; color: #7c8aa1; margin-top: 3px; font-size: 11px; }
+    .case-link { display: inline-flex; align-items: center; gap: 14px; min-height: 44px; padding: 0; border: 0; background: transparent; color: var(--navy); font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .case-link:hover { color: var(--blue); }
+    .disclaimer { margin: 18px 5px 0; font-size: 13px; line-height: 1.7; color: #516078; }
+
+    .faq { min-height: max(680px, calc(100svh - 40px)); display: grid; grid-template-columns: .82fr 1.18fr; align-items: center; gap: clamp(32px, 6vw, 86px); padding: 72px max(20px, calc((100% - var(--content-width)) / 2)); background: var(--white); }
+    .faq h2 { font-size: clamp(35px, 3.6vw, 54px); line-height: 1.36; letter-spacing: -.02em; color: var(--navy-deep); margin: 24px 0; }
+    .faq-side p { line-height: 1.8; color: var(--muted); font-size: 15px; max-width: 290px; }
+    .faq-list { border-top: 1px solid var(--line); }
+    .faq-list details { border-bottom: 1px solid var(--line); }
+    .faq-list summary { min-height: 77px; display: flex; align-items: center; justify-content: space-between; gap: 18px; cursor: pointer; list-style: none; font-size: 16px; font-weight: 700; color: var(--ink); padding: 17px 0; }
+    .faq-list summary::-webkit-details-marker { display: none; }
+    .faq-list summary::after { content: "+"; flex: none; display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid #d4deef; border-radius: 50%; color: var(--navy); font-family: Arial, sans-serif; font-size: 20px; font-weight: 400; }
+    .faq-list details[open] summary::after { content: "−"; background: var(--navy); color: var(--white); border-color: var(--navy); }
+    .faq-list details p { max-width: 640px; color: var(--muted); font-size: 14px; line-height: 1.9; margin: -1px 40px 24px 0; }
+    .faq-more { margin: 22px 0 0; color: var(--muted); font-size: 15px; line-height: 1.9; text-align: center; }
+    .faq-more a, .faq-more button { padding: 0; border: 0; background: none; color: var(--navy); font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+    .faq-more a:hover, .faq-more button:hover { color: var(--blue); }
+
+    .closing { min-height: 0; padding: 80px max(20px, calc((100% - var(--content-width)) / 2)); background: #e7eefb; }
+    .closing-visual { width: 100%; }
+    .closing-card { position: relative; isolation: isolate; overflow: hidden; min-height: 400px; padding: 54px 60px; border: 1px solid #cfddf4; border-radius: 32px; background: linear-gradient(110deg, #f7faff 0%, #eaf2ff 64%, #d7e5fa 100%); color: var(--navy-deep); box-shadow: 0 18px 42px rgba(9, 44, 126, .09); display: flex; flex-direction: column; align-items: flex-start; text-align: left; }
+    .closing-card > :not(.closing-orbit) { position: relative; z-index: 1; }
+    .closing-orbit { position: absolute; right: -130px; top: -190px; width: 570px; aspect-ratio: 1; border: 1px solid rgba(255, 255, 255, .92); border-radius: 50%; pointer-events: none; }
+    .closing-orbit::before { content: ""; position: absolute; inset: 100px; border: 1px solid rgba(9, 44, 126, .13); border-radius: 50%; }
+    .closing-kicker { display: inline-flex; align-items: center; gap: 10px; color: var(--navy); font-size: 13px; font-weight: 700; letter-spacing: .06em; }
+    .closing-kicker::before { content: "壹"; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: var(--navy); color: var(--white); font-size: 18px; letter-spacing: 0; }
+    .closing-kicker::after { content: ""; width: 44px; height: 1px; margin-left: 8px; background: #9bb4df; }
+    .closing h2 { max-width: 740px; font-size: clamp(40px, 4vw, 58px); font-weight: 700; letter-spacing: -.02em; line-height: 1.3; margin: 30px 0 14px; }
+    .closing p { max-width: 560px; color: #506079; margin: 0 0 24px; font-size: 16px; line-height: 1.75; }
+    .closing .btn { min-height: 52px; margin-top: auto; padding: 0 24px; border: 0; border-radius: 100px; background: var(--navy); color: var(--white); font-size: 15px; gap: 20px; }
+    .closing .btn:hover { background: #1644aa; color: var(--white); }
+
+    .footer { padding: 70px 5px 36px; }
+    .footer-main { display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; }
+    .footer .brand-name { font-size: 24px; }
+    .footer-slogan { margin: 27px 0 0; color: #4a5a76; line-height: 1.75; font-size: 17px; font-weight: 600; }
+    .footer-links { display: flex; gap: clamp(45px, 7vw, 100px); }
+    .footer-links strong { display: block; margin-bottom: 20px; color: var(--navy-deep); font-size: 13px; }
+    .footer-links a { display: block; margin-top: 15px; font-weight: 400; }
+    .footer-bottom { border-top: 1px solid var(--line); margin-top: 62px; padding-top: 23px; display: flex; justify-content: space-between; gap: 16px; color: #7c899d; font-size: 12px; line-height: 1.6; }
+    .demo-toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); z-index: 50; max-width: min(440px, calc(100% - 32px)); padding: 14px 20px; border-radius: 14px; background: var(--navy-deep); color: var(--white); font-size: 14px; box-shadow: 0 12px 30px rgba(7,28,81,.22); opacity: 0; visibility: hidden; transition: opacity .2s ease, transform .2s ease, visibility .2s; text-align: center; }
+    .demo-toast.visible { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+
+    @media (max-width: 1080px) {
+      .desktop-nav { gap: 17px; }
+      .hero { min-height: max(620px, calc(100svh - 96px)); }
+      .hero-copy { padding: 45px; }
+      .hero h1 { font-size: clamp(42px, 5vw, 60px); }
+      .hero-art { padding: 30px; }
+      .feature-copy { padding: 42px; }
+      .case-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .case-card { padding: 24px; }
+    }
+    @media (max-width: 760px) {
+      :root { --radius: 30px; }
+      .wrap { width: min(calc(100% - 32px), var(--max-width)); }
+      main > .wrap { width: 100%; }
+      main > .wrap > .section, .cases { margin: -24px 0 0; }
+      main > .wrap > .hero { margin-top: 0; }
+      .features { margin-top: -24px; }
+      .feature-card { margin-top: 0; }
+      .header-inner { min-height: 68px; }
+      .desktop-nav, .header-cta { display: none; }
+      .mobile-nav { display: block; margin-left: auto; position: relative; }
+      .mobile-nav summary { list-style: none; cursor: pointer; min-width: 44px; min-height: 44px; display: grid; place-items: center; border: 1px solid #d6dfef; border-radius: 12px; color: var(--navy); font-size: 22px; line-height: 1; }
+      .mobile-nav summary::-webkit-details-marker { display: none; }
+      .mobile-nav summary::before { content: "☰"; }
+      .mobile-nav[open] summary::before { content: "×"; }
+      .mobile-nav-content { position: absolute; right: 0; top: 54px; width: min(300px, calc(100vw - 32px)); padding: 14px; background: var(--white); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 20px 35px rgba(7,28,81,.14); }
+      .mobile-nav-content a { display: block; padding: 13px 12px; font-size: 15px; font-weight: 600; border-radius: 8px; }
+      .mobile-nav-content a:hover { background: var(--ice); }
+      .section, .features { scroll-margin-top: 82px; }
+      .hero { display: block; padding-inline: 0; }
+      .hero-copy { padding: 56px 32px 42px; }
+      .hero h1 { font-size: clamp(42px, 8vw, 60px); }
+      .hero-text { font-size: 16px; }
+      .hero-note { margin-top: 38px; }
+      .hero-art { min-height: 390px; }
+      .hero-illustration { width: min(100%, 440px); }
+      .proofbar { width: 100%; padding: 32px 20px 56px; }
+      .proof-row { --proof-fade: 24px; padding-top: 8px; }
+      .proof-track { gap: 26px; padding-right: 26px; }
+      .proof-co { font-size: 14px; line-height: 18px; }
+      .scene-head, .feature-head, .cases-head { display: block; }
+      .scene-head p, .feature-head .section-intro, .cases-head p { margin-top: 16px; max-width: 620px; }
+      .scene-section { min-height: 0; padding: 42px 20px; }
+      .scene-video { border-radius: 20px; }
+      .scene-video .play-mark { width: 54px; height: 54px; margin-bottom: 14px; }
+      .scene-video strong { font-size: 14px; }
+      .scene-video small { max-width: 80%; font-size: 10px; }
+      .scene-timestamps { grid-template-columns: 1fr; gap: 12px; }
+      .scene-timestamps b { display: inline; margin-right: 8px; }
+      .feature-head { min-height: 0; padding: 42px 30px; }
+      .features { padding-bottom: 32px; }
+      .feature-card { display: flex; flex-direction: column; min-height: 0; padding-inline: 0; }
+      .feature-card:nth-child(even) .feature-copy, .feature-card:nth-child(even) .feature-art { order: initial; }
+      .feature-copy { padding: 40px 32px 20px; }
+      .feature-copy h3 { font-size: clamp(30px, 6vw, 42px); }
+      .feature-art { min-height: 300px; margin: 0; }
+      .cases { min-height: 0; padding: 48px 20px; }
+      .case-grid { grid-template-columns: 1fr; }
+      .case-card { min-height: 0; padding: 28px; }
+      .case-quote { min-height: 0; }
+      .case-metric strong { font-size: clamp(20px, 5vw, 24px); }
+      .case-metric--money strong { font-size: clamp(14px, 3.4vw, 18px); }
+      .faq { display: block; min-height: 0; padding: 42px 20px; }
+      .faq-side p { max-width: 580px; margin-bottom: 30px; }
+      .closing { padding: 56px 20px; }
+      .closing-card { min-height: 0; padding: 40px 32px; border-radius: 26px; }
+      .closing-orbit { top: -170px; right: -170px; width: 360px; opacity: .65; }
+      .closing-orbit::before { inset: 72px; }
+      .closing h2 { margin-top: 28px; font-size: clamp(38px, 8vw, 52px); }
+      .closing .btn { margin-top: 8px; }
+      .footer-main { display: block; }
+      .footer-links { margin-top: 42px; gap: 50px; }
+    }
+    @media (max-width: 420px) {
+      .hero-copy { padding-inline: 24px; }
+      .hero h1 { font-size: 41px; }
+      .hero-actions { width: 100%; }
+      .hero-actions .btn { width: 100%; }
+      .scene-section { padding: 30px 20px; }
+      .feature-copy { padding-inline: 26px; }
+      .feature-art { min-height: 260px; }
+      .case-card { padding: 20px; }
+      .case-top { flex-direction: column; align-items: flex-start; }
+      .case-metric { padding-inline: 6px; }
+      .case-metric strong { font-size: clamp(18px, 5vw, 21px); }
+      .case-metric--money strong { font-size: clamp(12px, 3.6vw, 15px); }
+      .case-bottom { gap: 12px; }
+      .faq { padding: 38px 20px; }
+      .faq-list summary { font-size: 15px; }
+      .closing-card { padding-inline: 24px; }
+      .closing h2 { font-size: clamp(34px, 9.1vw, 38px); }
+      .footer-links { gap: 26px; flex-wrap: wrap; }
+      .footer-bottom { display: block; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+      .proof-row { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+      .proof-track { animation: none !important; padding-inline: var(--proof-fade); }
+      .proof-track-copy { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳转到正文</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="壹脉销客，回到页面顶部">
+        <span class="brand-mark" aria-hidden="true">壹</span>
+        <span class="brand-name">壹脉销客<small>让相遇有下文</small></span>
+      </a>
+      <nav class="desktop-nav" aria-label="主导航">
+        <a href="#features">产品亮点</a>
+        <a href="#scenes">真实场景</a>
+        <a href="stories.html">客户故事</a>
+        <a href="#faq">常见问题</a>
+      </nav>
+      <button class="btn btn-primary header-cta" type="button" data-demo-cta>免费创建名片 <span class="arrow" aria-hidden="true">↗</span></button>
+      <details class="mobile-nav">
+        <summary aria-label="展开导航菜单"></summary>
+        <nav class="mobile-nav-content" aria-label="移动端导航">
+          <a href="#features">产品亮点</a>
+          <a href="#scenes">真实场景</a>
+          <a href="stories.html">客户故事</a>
+          <a href="#faq">常见问题</a>
+          <a href="#start">免费体验</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap" id="top">
+      <section class="hero section" aria-labelledby="hero-title">
+        <div class="hero-copy">
+
+          <h1 id="hero-title">最好的机会，<br>不在<span>电脑桌前。</span></h1>
+          <p class="hero-text">一次偶然的相遇，一个共同的想法，一段值得延续的对话。壹脉记住那些重要的细节，让初次见面的故事，往后还有下文。</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" type="button" data-demo-cta>开始免费试用 <span class="arrow" aria-hidden="true">↗</span></button>
+            <a class="btn btn-outline" href="#scenes">看看它如何工作 <span class="arrow" aria-hidden="true">↘</span></a>
+          </div>
+          <div class="hero-note">交换联系方式，只是关系的开始。</div>
+        </div>
+        <div class="hero-art">
+          <img class="hero-illustration" src="assets/business-card-scan-refined.svg" width="880" height="720" alt="两部手机通过扫描二维码交换电子名片的演示画面">
+        </div>
+        <div class="proofbar">
+          <p class="proof-label" id="proofbar-title"><strong>深受专业人士信赖</strong></p>
+          <div class="proof-row" role="group" tabindex="0" aria-label="信赖壹脉的品牌；聚焦后可停止滚动并横向查看">
+            <ul class="proof-track">
+              <li><span class="proof-co">品牌 01</span></li>
+              <li><span class="proof-co">品牌 02</span></li>
+              <li><span class="proof-co">品牌 03</span></li>
+              <li><span class="proof-co">品牌 04</span></li>
+              <li><span class="proof-co">品牌 05</span></li>
+              <li><span class="proof-co">品牌 06</span></li>
+              <li><span class="proof-co">品牌 07</span></li>
+              <li><span class="proof-co">品牌 08</span></li>
+            </ul>
+            <ul class="proof-track proof-track-copy" aria-hidden="true">
+              <li><span class="proof-co">品牌 01</span></li>
+              <li><span class="proof-co">品牌 02</span></li>
+              <li><span class="proof-co">品牌 03</span></li>
+              <li><span class="proof-co">品牌 04</span></li>
+              <li><span class="proof-co">品牌 05</span></li>
+              <li><span class="proof-co">品牌 06</span></li>
+              <li><span class="proof-co">品牌 07</span></li>
+              <li><span class="proof-co">品牌 08</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene-section section" id="scenes" aria-labelledby="scenes-title">
+        <div class="scene-head">
+          <div><h2 class="section-heading" id="scenes-title">一见如故之后，<br>不必就此告别。</h2></div>
+          <p>一段连续影像，三种自然的交换方式。让每次见面，都成为下一次对话的起点。</p>
+        </div>
+        <div class="scene-video" role="img" aria-label="一个连续播放的咖啡馆使用场景视频占位，依次包含手机互扫电子名片、扫描纸质名片、扫描智能手表二维码三个镜头">
+          <span class="play-mark" aria-hidden="true"></span>
+          <strong>真实使用场景视频</strong>
+          <small>一个视频 · 三个连续场景 · 自动播放占位</small>
+        </div>
+        <div class="scene-timestamps" aria-label="同一个视频中的三个连续镜头">
+          <span><b>镜头 01</b>手机互扫，交换电子名片</span>
+          <span><b>镜头 02</b>扫描纸质名片，转为电子联系人</span>
+          <span><b>镜头 03</b>抬起手腕，扫描手表二维码</span>
+        </div>
+        <p class="scene-foot">视频素材待提供。此处仅保留一个 16:9 视频位，接入后配置静音自动循环播放与暂停控制。</p>
+      </section>
+
+      <section class="features" id="features" aria-labelledby="features-title">
+        <div class="feature-head"><div><h2 class="section-heading" id="features-title">一张名片，<br>让关系走得更远。</h2></div><p class="section-intro">从初次见面，到读懂意向，再到下一次跟进。每一步，都有回响。</p></div>
+        <div class="feature-list">
+          <article class="feature-card">
+            <div class="feature-copy"><h3>一张永不用完的名片。</h3><p>不用翻找纸片，不必担心信息过期。你的介绍，始终在手机里，随时分享、随时更新。</p><ul class="feature-points"><li>一键保存到联系人</li><li>再也不用临时找纸笔，记下一个号码</li></ul></div>
+            <div class="feature-art" role="img" aria-label="电子名片展示动画占位"><span class="feature-art-label">电子名片展示 · 动画占位</span></div>
+          </article>
+          <article class="feature-card">
+            <div class="feature-copy"><h3>对方有没有兴趣，<br>别靠猜。</h3><p>谁看过你的名片、关注了哪些内容，线索不再散落在记忆里。更懂对方，才能在恰当的时候再次开口。</p><ul class="feature-points"><li>访客记录，及时发现关注你的人</li><li>行为洞察，辅助判断跟进方向</li></ul></div>
+            <div class="feature-art" role="img" aria-label="访客追踪和行为洞察动画占位"><span class="feature-art-label">访客与行为洞察 · 动画占位</span></div>
+          </article>
+          <article class="feature-card">
+            <div class="feature-copy"><h3>第一印象，<br>从来不该千篇一律。</h3><p>选择适合自己的版式，调整名片上的每个细节。你是什么样，名片就可以是什么样。</p><ul class="feature-points"><li>多种名片模板，自由呈现个人风格</li><li>内容更新后，展示同步焕新</li></ul></div>
+            <div class="feature-art" role="img" aria-label="电子名片自定义模板动画占位"><span class="feature-art-label">名片模板切换 · 动画占位</span></div>
+          </article>
+          <article class="feature-card">
+            <div class="feature-copy"><h3>从握手到成交，<br>中间有迹可循。</h3><p>把见面时的线索，带进团队的日常。通过 CRM 记录互动、梳理机会，让下一次跟进有备而来。</p><ul class="feature-points"><li>集中管理联系人与跟进记录</li><li>了解销售进展与活动转化表现</li></ul></div>
+            <div class="feature-art" role="img" aria-label="CRM客户跟进流程动画占位"><span class="feature-art-label">CRM 跟进流程 · 动画占位</span></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="cases" id="stories" aria-labelledby="stories-title">
+        <div class="cases-head"><div><h2 class="section-heading" id="stories-title">当他们把名片，<br>装进了手机。</h2></div><p>先看改变，再听他们讲述。以下内容仅用于展示案例卡片的版式与表达方式。</p></div>
+        <div class="case-grid">
+          <article class="case-card">
+            <div class="case-top"><span>成都猫头鹰传媒公司</span><span class="sample-tag">演示数据</span></div>
+            <p class="case-quote">“联系人同步更顺畅，拓展人脉不再被重复录入打断。”</p>
+            <div class="case-metrics" aria-label="案例数据">
+              <div class="case-metric"><strong>65%</strong><span>减少人工数据录入</span></div>
+              <div class="case-metric"><strong>70%</strong><span>更好的后续跟进</span></div>
+              <div class="case-metric case-metric--money"><strong>￥ 11,500</strong><span>一年节省</span></div>
+            </div>
+            <div class="case-bottom">
+              <div class="case-person"><span class="avatar" aria-hidden="true">王</span><div><strong>王潇</strong><small>市场营销总监 · 演示人物</small></div></div>
+              <a class="case-link" href="case-detail.html">阅读案例研究 <span class="arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="case-card">
+            <div class="case-top"><span>小成家居</span><span class="sample-tag">演示数据</span></div>
+            <p class="case-quote">“从交换名片到管理客户，整个过程终于能连成一条线。”</p>
+            <div class="case-metrics case-metrics--two" aria-label="案例数据">
+              <div class="case-metric"><strong>20小时</strong><span>节省了一个月</span></div>
+              <div class="case-metric"><strong>50%</strong><span>后续跟进时间较短</span></div>
+            </div>
+            <div class="case-bottom">
+              <div class="case-person"><span class="avatar" aria-hidden="true">王</span><div><strong>王潇</strong><small>区域负责人 · 演示人物</small></div></div>
+              <a class="case-link" href="case-home.html">阅读案例研究 <span class="arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="case-card">
+            <div class="case-top"><span>成都猫头鹰传媒</span><span class="sample-tag">演示数据</span></div>
+            <p class="case-quote">“有了自己的名片样子，客户和合作伙伴更容易记住我们。”</p>
+            <div class="case-metrics case-metrics--two" aria-label="案例数据">
+              <div class="case-metric"><strong>100%</strong><span>纸卡消失了</span></div>
+              <div class="case-metric"><strong>42%</strong><span>后续活动</span></div>
+            </div>
+            <div class="case-bottom">
+              <div class="case-person"><span class="avatar" aria-hidden="true">周</span><div><strong>周毅</strong><small>IT 经理 · 演示人物</small></div></div>
+              <a class="case-link" href="case-identity.html">阅读案例研究 <span class="arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
+        <p class="disclaimer">注：公司名称、人物、引述及所有统计数据仅按需求稿制作视觉演示，不代表真实客户评价或已验证的业务成果；正式使用前请核实数据并取得授权。</p>
+      </section>
+
+      <section class="faq section" id="faq" aria-labelledby="faq-title">
+        <div class="faq-side"><h2 id="faq-title">现在还有疑问？<br>我们慢慢聊。</h2><p>关于创建、分享和管理电子名片，你关心的事，都可以从这里开始了解。</p></div>
+        <div class="faq-list">
+          <details open><summary>我不太懂技术，也能设置好吗？</summary><p>可以。填写基本信息后，就能开始制作名片；如果需要设计或配置上的帮助，可以联系服务团队。演示页面尚未接入客服入口。</p></details>
+          <details><summary>对方需要安装应用才能查看吗？</summary><p>设计方案支持通过二维码分享名片，对方使用手机扫码即可查看；具体的小程序和设备兼容方式，以上线版本的实际功能为准。</p></details>
+          <details><summary>它能和 CRM 一起使用吗？</summary><p>首页方案包含壹脉 CRM 的联系人管理与跟进能力，便于团队把新认识的人纳入后续工作。与其他 CRM 的对接范围，需要根据正式产品能力确认。</p></details>
+          <details><summary>电子名片和传统名片有什么不同？</summary><p>纸质名片完成的是一次交换；电子名片还能持续更新信息、展示更多内容，并为后续联系留下线索。不必反复印刷，也更容易在手机里找回那次相遇。</p></details>
+          <details><summary>使用电子名片，有哪些好处？</summary><p>随身携带，随时分享；信息变化时方便更新；对方也更容易保存你的联系方式。对于团队来说，联系人和跟进信息可以更有序地留存。</p></details>
+          <p class="faq-more">还有其他问题？请阅读<a href="faq.html">完整常见问题解答</a>或<button type="button" data-demo-faq="chat">开始在线聊天</button>。</p>
+        </div>
+      </section>
+
+      <section class="closing section" id="start" aria-labelledby="closing-title">
+        <div class="closing-visual">
+          <div class="closing-card">
+            <div class="closing-orbit" aria-hidden="true"></div>
+            <span class="closing-kicker">壹脉电子名片</span>
+            <h2 id="closing-title">下一次见面，<br>换个方式认识。</h2>
+            <p>免费创建你的电子名片，让每次相遇都有下文。</p>
+            <button class="btn" type="button" data-demo-cta>立即体验你的电子名片 <span class="arrow" aria-hidden="true">↗</span></button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="wrap footer">
+    <div class="footer-main"><div><a class="brand" href="#top" aria-label="壹脉销客，回到页面顶部"><span class="brand-mark" aria-hidden="true">壹</span><span class="brand-name">壹脉销客<small>让相遇有下文</small></span></a><p class="footer-slogan">让每一次相遇，<br>都成为下一段关系的开始。</p></div><div class="footer-links"><div><strong>探索壹脉</strong><a href="#features">产品亮点</a><a href="#scenes">使用场景</a><a href="stories.html">客户故事</a></div><div><strong>了解更多</strong><a href="faq.html">常见问题</a><a href="#start">开始体验</a></div></div></div>
+    <div class="footer-bottom"><span>© 2026 壹脉销客 · 官网首页视觉 Demo</span><span>素材、案例、数据与注册入口均为演示占位，非正式上线页面。</span></div>
+  </footer>
+  <div class="demo-toast" id="demo-toast" role="status" aria-live="polite"></div>
+  <script>
+    (function () {
+      var toast = document.getElementById('demo-toast');
+      var timer;
+      document.querySelectorAll('[data-demo-cta], [data-demo-faq]').forEach(function (button) {
+        button.addEventListener('click', function () {
+          var faqAction = button.getAttribute('data-demo-faq');
+          toast.textContent = faqAction === 'chat' ? '在线聊天入口尚未接入。' : '这是首页视觉 Demo，免费注册入口尚未接入。';
+          toast.classList.add('visible');
+          clearTimeout(timer);
+          timer = setTimeout(function () { toast.classList.remove('visible'); }, 3500);
+        });
+      });
+      var mobileNav = document.querySelector('.mobile-nav');
+      mobileNav.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () { mobileNav.open = false; });
+      });
+    }());
+  </script>
+</body>
+</html>

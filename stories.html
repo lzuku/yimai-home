@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="浏览壹脉销客官网 Demo 中的客户故事，了解电子名片、联系人管理与品牌展示的使用场景。">
+  <title>客户故事 · 壹脉销客</title>
+  <style>
+    :root { --navy: #092c7e; --navy-deep: #071c51; --blue: #2759d6; --ink: #122040; --muted: #58677f; --paper: #f4f6fb; --white: #fff; --line: #dfe5f1; --ice: #e8efff; --content-width: 1180px; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 3px solid #688ff6; outline-offset: 4px; }
+    ::selection { background: #cad9ff; color: var(--navy-deep); }
+    .skip-link { position: absolute; left: 20px; top: -60px; z-index: 30; padding: 12px 18px; background: var(--white); border-radius: 12px; }
+    .skip-link:focus { top: 12px; }
+    .wrap { width: min(calc(100% - 48px), 1320px); margin-inline: auto; }
+    .site-header { position: sticky; top: 0; z-index: 20; background: rgba(244,246,251,.94); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(223,229,241,.7); }
+    .header-inner { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; flex-shrink: 0; }
+    .brand-mark { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; background: var(--navy); color: white; font-size: 22px; font-weight: 800; line-height: 1; letter-spacing: -.1em; padding-right: 3px; }
+    .brand-name { font-weight: 800; color: var(--navy); font-size: 21px; letter-spacing: -.06em; white-space: nowrap; }
+    .brand-name small { display: block; font-size: 9px; font-weight: 600; letter-spacing: .21em; color: #61739a; margin-top: 1px; }
+    .desktop-nav { display: flex; align-items: center; gap: clamp(18px, 2.5vw, 38px); margin-left: auto; }
+    .desktop-nav a, .footer-links a { color: #455470; font-size: 14px; font-weight: 600; transition: color .2s ease; }
+    .desktop-nav a:hover, .footer-links a:hover { color: var(--blue); }
+    .desktop-nav a[aria-current="page"] { color: var(--navy); }
+    .header-cta, .story-link, .return-link { min-height: 44px; padding: 0 19px; border-radius: 100px; display: inline-flex; align-items: center; justify-content: center; gap: 14px; background: var(--navy); color: var(--white); font-size: 13px; font-weight: 700; transition: background .2s ease, transform .2s ease; }
+    .header-cta:hover, .story-link:hover, .return-link:hover { background: #1644aa; transform: translateY(-2px); }
+    .header-cta:active, .story-link:active, .return-link:active { transform: translateY(0); }
+    .arrow { font-size: 19px; line-height: 1; font-family: Arial, sans-serif; font-weight: 400; }
+    .mobile-nav { display: none; }
+
+    .stories-hero { min-height: 420px; padding: 82px 24px 120px; text-align: center; background: #dfe9fb; }
+    .eyebrow { color: var(--blue); font-size: 12px; font-weight: 800; letter-spacing: .2em; }
+    .stories-hero h1 { margin: 18px 0 16px; color: var(--navy-deep); font-size: clamp(44px, 5vw, 70px); line-height: 1.25; letter-spacing: -.025em; }
+    .stories-hero p { max-width: 660px; margin: 0 auto; color: #506079; font-size: 17px; line-height: 1.85; }
+    .stories-panel { position: relative; margin-top: -44px; padding: 70px max(24px, calc((100% - var(--content-width)) / 2)) 110px; border-radius: 52px 52px 0 0; background: var(--white); }
+    .panel-intro { max-width: var(--content-width); margin: 0 auto 45px; padding-bottom: 25px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 15px; line-height: 1.8; }
+    .story-list { display: grid; gap: 28px; max-width: var(--content-width); margin-inline: auto; }
+    .story-card { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); min-height: 420px; overflow: hidden; border: 1px solid var(--line); border-radius: 30px; background: #f9fbff; }
+    .story-card:nth-child(2) { background: #f8fbf9; }
+    .story-card:nth-child(3) { background: #faf8fc; }
+    .story-visual { position: relative; display: flex; flex-direction: column; justify-content: space-between; min-height: 390px; padding: 38px; overflow: hidden; background: #d6e3fa; color: var(--navy-deep); isolation: isolate; }
+    .story-card:nth-child(2) .story-visual { background: #d7ebe5; }
+    .story-card:nth-child(3) .story-visual { background: #e8dff2; }
+    .story-visual::before, .story-visual::after { content: ""; position: absolute; border: 1px solid rgba(255,255,255,.7); border-radius: 50%; pointer-events: none; z-index: -1; }
+    .story-visual::before { width: 430px; height: 430px; top: -175px; right: -145px; }
+    .story-visual::after { width: 310px; height: 310px; bottom: -185px; left: -100px; }
+    .visual-label { font-size: 12px; font-weight: 700; letter-spacing: .12em; }
+    .visual-word { max-width: 400px; font-size: clamp(38px, 4vw, 58px); font-weight: 800; line-height: 1.2; letter-spacing: -.04em; }
+    .visual-index { font: 700 13px Arial, sans-serif; letter-spacing: .14em; }
+    .story-body { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: clamp(32px, 5vw, 68px); }
+    .story-type { display: inline-block; padding: 7px 12px; border: 1px solid #cfdaf0; border-radius: 100px; color: var(--navy); font-size: 12px; font-weight: 700; }
+    .story-body h2 { margin: 22px 0 16px; color: var(--navy-deep); font-size: clamp(28px, 3vw, 42px); line-height: 1.35; letter-spacing: -.02em; }
+    .story-body blockquote { margin: 0; color: #354866; font-size: 17px; font-weight: 600; line-height: 1.8; }
+    .story-body p { margin: 14px 0 28px; color: var(--muted); font-size: 15px; line-height: 1.85; }
+    .story-link { min-height: 50px; padding-inline: 22px; font-size: 14px; }
+    .stories-note { max-width: var(--content-width); margin: 26px auto 0; color: #516078; font-size: 13px; line-height: 1.75; }
+    .stories-end { padding: 80px max(24px, calc((100% - var(--content-width)) / 2)); background: #e7eefb; }
+    .stories-end-inner { max-width: var(--content-width); margin-inline: auto; padding: 54px 60px; border: 1px solid #cfddf4; border-radius: 32px; background: linear-gradient(110deg, #f7faff 0%, #eaf2ff 65%, #d7e5fa 100%); box-shadow: 0 18px 42px rgba(9,44,126,.09); }
+    .stories-end h2 { margin: 0 0 12px; color: var(--navy-deep); font-size: clamp(30px, 3vw, 43px); line-height: 1.35; }
+    .stories-end p { max-width: 650px; margin: 0 0 24px; color: #506079; font-size: 15px; line-height: 1.8; }
+    .return-link { min-height: 52px; padding-inline: 24px; font-size: 14px; }
+    .footer { padding: 70px 5px 36px; }
+    .footer-main { display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; }
+    .footer .brand-name { font-size: 24px; }
+    .footer-slogan { margin: 27px 0 0; color: #4a5a76; line-height: 1.75; font-size: 17px; font-weight: 600; }
+    .footer-links { display: flex; gap: clamp(45px, 7vw, 100px); }
+    .footer-links strong { display: block; margin-bottom: 20px; color: var(--navy-deep); font-size: 13px; }
+    .footer-links a { display: block; margin-top: 15px; font-weight: 400; }
+    .footer-bottom { border-top: 1px solid var(--line); margin-top: 62px; padding-top: 23px; display: flex; justify-content: space-between; gap: 16px; color: #7c899d; font-size: 12px; line-height: 1.6; }
+    @media (max-width: 760px) {
+      .wrap { width: min(calc(100% - 32px), 1320px); }
+      .header-inner { min-height: 68px; }
+      .desktop-nav, .header-cta { display: none; }
+      .mobile-nav { display: block; margin-left: auto; position: relative; }
+      .mobile-nav summary { list-style: none; cursor: pointer; min-width: 44px; min-height: 44px; display: grid; place-items: center; border: 1px solid #d6dfef; border-radius: 12px; color: var(--navy); font-size: 22px; line-height: 1; }
+      .mobile-nav summary::-webkit-details-marker { display: none; }
+      .mobile-nav summary::before { content: "☰"; }
+      .mobile-nav[open] summary::before { content: "×"; }
+      .mobile-nav-content { position: absolute; right: 0; top: 54px; width: min(300px, calc(100vw - 32px)); padding: 14px; background: var(--white); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 20px 35px rgba(7,28,81,.14); }
+      .mobile-nav-content a { display: block; padding: 13px 12px; font-size: 15px; font-weight: 600; border-radius: 8px; }
+      .mobile-nav-content a:hover { background: var(--ice); }
+      .stories-hero { min-height: 330px; padding: 66px 24px 100px; }
+      .stories-hero p { font-size: 15px; }
+      .stories-panel { margin-top: -28px; padding: 44px 20px 76px; border-radius: 30px 30px 0 0; }
+      .story-card { display: flex; flex-direction: column; min-height: 0; }
+      .story-visual { min-height: 270px; padding: 28px; }
+      .story-body { padding: 34px 28px 40px; }
+      .stories-end { padding: 56px 20px; }
+      .stories-end-inner { padding: 40px 32px; border-radius: 26px; }
+      .footer-main { display: block; }
+      .footer-links { margin-top: 42px; gap: 50px; }
+    }
+    @media (max-width: 420px) {
+      .stories-hero h1 { font-size: 42px; }
+      .story-visual { min-height: 240px; }
+      .story-body { padding-inline: 24px; }
+      .story-body blockquote { font-size: 16px; }
+      .stories-end-inner { padding-inline: 24px; }
+      .footer-links { gap: 26px; flex-wrap: wrap; }
+      .footer-bottom { display: block; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳转到正文</a>
+  <header class="site-header"><div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="壹脉销客，返回首页"><span class="brand-mark" aria-hidden="true">壹</span><span class="brand-name">壹脉销客<small>让相遇有下文</small></span></a>
+    <nav class="desktop-nav" aria-label="主导航"><a href="index.html#features">产品亮点</a><a href="index.html#scenes">真实场景</a><a href="stories.html" aria-current="page">客户故事</a><a href="faq.html">常见问题</a></nav>
+    <a class="header-cta" href="index.html">返回首页 <span class="arrow" aria-hidden="true">↗</span></a>
+    <details class="mobile-nav"><summary aria-label="导航菜单"></summary><nav class="mobile-nav-content" aria-label="移动端导航"><a href="index.html#features">产品亮点</a><a href="index.html#scenes">真实场景</a><a href="stories.html" aria-current="page">客户故事</a><a href="faq.html">常见问题</a><a href="index.html">返回首页</a></nav></details>
+  </div></header>
+  <main id="main">
+    <section class="stories-hero" aria-labelledby="page-title"><span class="eyebrow">CUSTOMER STORIES / 壹脉销客</span><h1 id="page-title">每一次相遇，<br>都有值得继续的故事。</h1><p>从交换名片到认识一个人，再到下一次对话。看看不同场景里，一张电子名片可以如何展开。</p></section>
+    <div class="stories-panel">
+      <p class="panel-intro">以下故事、公司名称及人物均为官网版式演示，尚非经核实或授权的客户案例。点击任一故事，可查看对应的案例详情构想。</p>
+      <div class="story-list">
+        <article class="story-card" aria-labelledby="story-media-title"><div class="story-visual" aria-hidden="true"><span class="visual-label">媒体行业 · 场景演示</span><span class="visual-word">让每一次<br>认识都有下文。</span><span class="visual-index">STORY 01 / 03</span></div><div class="story-body"><span class="story-type">联系人管理 · 演示案例</span><h2 id="story-media-title">成都猫头鹰传媒公司</h2><blockquote>“联系人同步更顺畅，拓展人脉不再被重复录入打断。”</blockquote><p>从现场认识新朋友，到会后整理联系线索。这个场景关注的是：如何把交换名片的那一刻，顺畅地接到下一次沟通。</p><a class="story-link" href="case-detail.html">阅读案例研究 <span class="arrow" aria-hidden="true">↗</span></a></div></article>
+        <article class="story-card" aria-labelledby="story-home-title"><div class="story-visual" aria-hidden="true"><span class="visual-label">家居行业 · 场景演示</span><span class="visual-word">从一次见面，<br>走向长久联系。</span><span class="visual-index">STORY 02 / 03</span></div><div class="story-body"><span class="story-type">客户跟进 · 演示案例</span><h2 id="story-home-title">小成家居</h2><blockquote>“从交换名片到管理客户，整个过程终于能连成一条线。”</blockquote><p>当客户关系需要持续经营，散落的名片与对话容易失去上下文。这个场景展示的是：把联系与跟进放在同一条线上。</p><a class="story-link" href="case-home.html">阅读案例研究 <span class="arrow" aria-hidden="true">↗</span></a></div></article>
+        <article class="story-card" aria-labelledby="story-identity-title"><div class="story-visual" aria-hidden="true"><span class="visual-label">品牌表达 · 场景演示</span><span class="visual-word">第一印象，<br>不必千篇一律。</span><span class="visual-index">STORY 03 / 03</span></div><div class="story-body"><span class="story-type">名片展示 · 演示案例</span><h2 id="story-identity-title">成都猫头鹰传媒</h2><blockquote>“有了自己的名片样子，客户和合作伙伴更容易记住我们。”</blockquote><p>一张名片不只是联系方式，也是一种介绍自己的方式。这个场景聚焦名片版式与内容如何承接品牌表达。</p><a class="story-link" href="case-identity.html">阅读案例研究 <span class="arrow" aria-hidden="true">↗</span></a></div></article>
+      </div>
+      <p class="stories-note">注：首页所展示的指标和引述仅用于视觉 Demo，不代表真实客户评价或已验证的业务成果。正式发布案例前，请核实内容并取得授权。</p>
+    </div>
+    <section class="stories-end" aria-labelledby="stories-end-title"><div class="stories-end-inner"><h2 id="stories-end-title">你的下一段故事，从相遇开始。</h2><p>回到首页，了解电子名片、联系人管理和后续跟进的产品构想。</p><a class="return-link" href="index.html">返回首页 <span class="arrow" aria-hidden="true">↗</span></a></div></section>
+  </main>
+  <footer class="wrap footer"><div class="footer-main"><div><a class="brand" href="index.html" aria-label="壹脉销客，返回首页"><span class="brand-mark" aria-hidden="true">壹</span><span class="brand-name">壹脉销客<small>让相遇有下文</small></span></a><p class="footer-slogan">让每一次相遇，<br>都成为下一段关系的开始。</p></div><div class="footer-links"><div><strong>探索壹脉</strong><a href="index.html#features">产品亮点</a><a href="index.html#scenes">使用场景</a><a href="stories.html" aria-current="page">客户故事</a></div><div><strong>了解更多</strong><a href="faq.html">常见问题</a><a href="index.html#start">开始体验</a></div></div></div><div class="footer-bottom"><span>© 2026 壹脉销客 · 官网视觉 Demo</span><span>案例、人物与引述为演示内容，非正式上线页面。</span></div></footer>
+</body>
+</html>
