@@ -5,6 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="壹脉销客 AI 智能名片营销系统：AI + 小程序 + CRM，智能名片、客户雷达、裂变商城与企业管理，让每一次相遇都有下文。">
   <title>壹脉销客 · 让相遇有下文</title>
+  <link rel="canonical" href="https://www.yimaiai.cn/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="壹脉销客">
+  <meta property="og:title" content="壹脉销客 · 让相遇有下文">
+  <meta property="og:description" content="AI + 小程序 + CRM：智能名片、客户雷达、云盘空间与企业管理，让每一次相遇都有下文。">
+  <meta property="og:url" content="https://www.yimaiai.cn/">
+  <meta property="og:image" content="https://www.yimaiai.cn/assets/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- 统计埋点占位：正式上线时替换为百度统计 / 神策等真实 ID -->
+  <script>window.dataLayer=window.dataLayer||[];window.yimaiTrack=function(e,d){window.dataLayer.push({event:e,data:d||{},demo:true});};</script>
   <style>
     :root {
       --navy: #092c7e;
@@ -262,6 +272,79 @@
       .upcoming-visual { height: 230px; }
     }
 
+
+    .extra { padding: 76px max(20px, calc((100% - var(--content-width)) / 2)); }
+    .extra-head { max-width: 760px; margin-bottom: 34px; }
+    .extra-head p { color: var(--muted); line-height: 1.9; font-size: 15px; }
+    .demo-tag { display: inline-block; padding: 3px 9px; border-radius: 999px; background: #fff3d6; color: #8a6414; font-size: 11px; font-weight: 800; vertical-align: 2px; }
+    .tpl-filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+    .tpl-filters button { padding: 10px 18px; border: 1px solid var(--line); border-radius: 999px; background: #fff; font: inherit; font-size: 14px; font-weight: 700; color: #455470; cursor: pointer; }
+    .tpl-filters button.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .tpl-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .tpl-card { border-radius: 24px; overflow: hidden; background: #fff; border: 1px solid var(--line); transition: transform .25s ease, box-shadow .25s ease; }
+    .tpl-card:hover { transform: translateY(-5px); box-shadow: 0 22px 44px rgba(7,28,81,.13); }
+    .tpl-card.hide { display: none; }
+    .tpl-face { height: 210px; padding: 22px; color: #fff; position: relative; }
+    .tpl-face .ava { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.9); color: var(--navy); font-weight: 900; font-size: 20px; }
+    .tpl-face h4 { margin: 16px 0 4px; font-size: 20px; }
+    .tpl-face p { margin: 0; opacity: .85; font-size: 13px; }
+    .tpl-face .lines { position: absolute; left: 22px; right: 22px; bottom: 20px; display: grid; gap: 7px; }
+    .tpl-face .lines i { display: block; height: 7px; border-radius: 4px; background: rgba(255,255,255,.55); }
+    .tpl-meta { display: flex; justify-content: space-between; align-items: center; padding: 15px 18px; font-size: 14px; font-weight: 700; color: var(--ink); }
+    .tpl-meta span { color: var(--muted); font-size: 12px; font-weight: 600; }
+    .compare-wrap { overflow-x: auto; border-radius: 28px; border: 1px solid var(--line); background: #fff; }
+    table.compare { width: 100%; min-width: 680px; border-collapse: collapse; font-size: 15px; }
+    table.compare th, table.compare td { padding: 18px 22px; text-align: left; border-bottom: 1px solid var(--line); }
+    table.compare thead th { background: var(--navy-deep); color: #fff; font-size: 16px; }
+    table.compare tbody th { color: var(--ink); width: 26%; }
+    table.compare td { color: var(--muted); }
+    table.compare td.yimai { color: #14705f; font-weight: 700; background: #f2fbf7; }
+    .depth-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .depth-card { background: #fff; border: 1px solid var(--line); border-radius: 26px; padding: 24px; }
+    .depth-card h4 { margin: 18px 0 8px; font-size: 18px; color: var(--ink); }
+    .depth-card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
+    .mock { height: 190px; border-radius: 18px; padding: 16px; font-size: 12px; overflow: hidden; }
+    .mock .row { display: flex; justify-content: space-between; align-items: center; padding: 9px 11px; margin-bottom: 8px; border-radius: 11px; background: rgba(255,255,255,.88); color: #31517f; font-weight: 700; }
+    .mock .bar { height: 9px; border-radius: 5px; background: rgba(255,255,255,.65); margin: 10px 0; }
+    .mock .bar i { display: block; height: 100%; border-radius: 5px; background: #2759d6; }
+    .evidence-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .evidence-card { background: #fff; border: 1px solid var(--line); border-radius: 26px; padding: 30px; }
+    .evidence-card .num { font-size: 42px; font-weight: 900; color: var(--navy); letter-spacing: -.02em; }
+    .evidence-card .num small { font-size: 18px; }
+    .evidence-card p { color: var(--muted); line-height: 1.85; font-size: 14px; }
+    .evidence-card blockquote { margin: 0 0 16px; font-size: 17px; line-height: 1.75; color: var(--ink); font-weight: 700; }
+    .evidence-card .who { color: var(--muted); font-size: 13px; }
+    .price-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch; }
+    .price-card { background: #fff; border: 1px solid var(--line); border-radius: 30px; padding: 34px; display: flex; flex-direction: column; }
+    .price-card.hot { background: var(--navy-deep); color: #fff; border-color: var(--navy-deep); box-shadow: 0 28px 56px rgba(7,28,81,.25); }
+    .price-card h4 { margin: 0 0 8px; font-size: 22px; }
+    .price-card .who { color: var(--muted); font-size: 14px; line-height: 1.8; }
+    .price-card.hot .who { color: #b9c8e8; }
+    .price-card .ask { margin: 24px 0 4px; font-size: 30px; font-weight: 900; letter-spacing: -.01em; }
+    .price-card ul { margin: 20px 0 28px; padding: 0; list-style: none; display: grid; gap: 11px; font-size: 14px; }
+    .price-card li::before { content: "✓ "; color: #1d9d78; font-weight: 900; }
+    .price-card .btn { margin-top: auto; justify-content: center; }
+    .industry-links { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 18px; }
+    .industry-links a { display: block; padding: 26px; border-radius: 24px; background: #fff; border: 1px solid var(--line); color: var(--ink); text-decoration: none; font-weight: 800; font-size: 17px; }
+    .industry-links a span { display: block; margin-top: 8px; color: var(--muted); font-size: 13px; font-weight: 600; line-height: 1.7; }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 80; display: none; place-items: center; padding: 18px; background: rgba(7,28,81,.55); backdrop-filter: blur(6px); }
+    .modal-backdrop.open { display: grid; }
+    .modal { width: min(860px, 100%); max-height: calc(100vh - 36px); overflow: auto; background: #fff; border-radius: 30px; padding: 36px; position: relative; }
+    .modal-close { position: absolute; right: 20px; top: 18px; width: 38px; height: 38px; border: 0; border-radius: 50%; background: var(--ice); font-size: 19px; cursor: pointer; }
+    .modal-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 34px; }
+    .modal h3 { margin: 0 40px 10px 0; font-size: 28px; color: var(--ink); }
+    .modal .sub { color: var(--muted); line-height: 1.85; font-size: 14px; }
+    .modal-qr { text-align: center; padding: 24px; border-radius: 24px; background: var(--paper); }
+    .modal-qr img { width: 190px; height: 190px; }
+    .quote-form { display: grid; gap: 13px; }
+    .quote-form label { display: grid; gap: 7px; font-size: 13px; font-weight: 800; color: #455470; }
+    .quote-form input, .quote-form select, .quote-form textarea { width: 100%; padding: 13px 15px; border: 1px solid var(--line); border-radius: 13px; font: inherit; font-size: 15px; background: #fff; }
+    .quote-form .two { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+    .form-note { color: #8a97ad; font-size: 12px; line-height: 1.7; }
+    .form-ok { display: none; padding: 18px; border-radius: 16px; background: #eafaf3; color: #14705f; font-weight: 700; line-height: 1.8; }
+    @media (max-width: 1000px) { .tpl-grid, .depth-grid, .industry-links { grid-template-columns: repeat(2, 1fr); } .evidence-grid, .price-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 680px) { .extra { padding: 52px 20px; } .tpl-grid, .depth-grid, .industry-links, .modal-grid, .quote-form .two { grid-template-columns: 1fr; } .modal { padding: 28px 22px; } }
+
     .service { position: relative; z-index: 5; padding: 76px max(20px, calc((100% - var(--content-width)) / 2)); background: var(--navy-deep); color: #eef4ff; }
     .faq { z-index: 6; }
     .closing { z-index: 7; }
@@ -471,6 +554,8 @@
         <a href="#scenes">真实场景</a>
         <a href="#upcoming">新功能</a>
         <a href="stories.html">客户故事</a>
+        <a href="#templates">模板库</a>
+        <a href="#pricing">获取报价</a>
         <a href="#faq">常见问题</a>
       </nav>
       <button class="btn btn-primary header-cta" type="button" data-demo-cta>免费创建名片 <span class="arrow" aria-hidden="true">↗</span></button>
@@ -481,6 +566,8 @@
           <a href="#scenes">真实场景</a>
           <a href="#upcoming">新功能</a>
           <a href="stories.html">客户故事</a>
+          <a href="#templates">模板库</a>
+          <a href="#pricing">获取报价</a>
           <a href="#faq">常见问题</a>
           <a href="#start">免费体验</a>
         </nav>
@@ -546,7 +633,7 @@
           <span><b>界面 02</b>名片码分享，微信里顺手递出去</span>
           <span><b>界面 03</b>客户查看，AI 洞察留下行为记录</span>
         </div>
-        <p class="scene-foot">以上为真实小程序界面，姓名、头像、联系方式与二维码已脱敏替换为演示数据。正式上线时再补 20–30 秒实拍操作视频，效果会更好。</p>
+        <p class="scene-foot">以上为真实小程序界面，姓名、头像、联系方式与二维码已脱敏替换为演示数据。</p>
       </section>
 
       <section class="features" id="features" aria-labelledby="features-title">
@@ -756,6 +843,50 @@
       </section>
 
 
+
+      <section class="extra" id="templates" aria-labelledby="templates-title">
+        <div class="extra-head"><span class="upcoming-eyebrow">TEMPLATES / 模板库</span><h2 class="section-heading" id="templates-title">第一印象，<br>先选对样子。</h2><p>高端商务、行业模板、传统简约三大类，创建时可预览优秀案例再决定。以下为模板示意 <span class="demo-tag">测试数据</span></p></div>
+        <div class="tpl-filters" role="group" aria-label="模板分类筛选"><button type="button" class="active" data-filter="全部">全部</button><button type="button" data-filter="高端商务">高端商务</button><button type="button" data-filter="行业模板">行业模板</button><button type="button" data-filter="传统简约">传统简约</button></div>
+        <div class="tpl-grid"><article class="tpl-card" data-cat="高端商务"><div class="tpl-face" style="background:linear-gradient(150deg,#071c51,#2759d6)"><div class="ava">陈</div><h4>陈晓</h4><p>品牌顾问 · 壹脉科技</p><div class="lines"><i style="width:72%"></i><i style="width:52%"></i></div></div><div class="tpl-meta">深海蓝金<span>高端商务</span></div></article><article class="tpl-card" data-cat="高端商务"><div class="tpl-face" style="background:linear-gradient(150deg,#171a21,#3a4152)"><div class="ava">李</div><h4>李然</h4><p>客户经理 · 壹脉科技</p><div class="lines"><i style="width:72%"></i><i style="width:52%"></i></div></div><div class="tpl-meta">曜石黑<span>高端商务</span></div></article><article class="tpl-card" data-cat="行业模板"><div class="tpl-face" style="background:linear-gradient(150deg,#3d2c1e,#8a6414)"><div class="ava">王</div><h4>王敏</h4><p>合伙人律师 · 壹脉科技</p><div class="lines"><i style="width:72%"></i><i style="width:52%"></i></div></div><div class="tpl-meta">律师行业风<span>行业模板</span></div></article><article class="tpl-card" data-cat="行业模板"><div class="tpl-face" style="background:linear-gradient(150deg,#0b3b5e,#1d9d78)"><div class="ava">张</div><h4>张悦</h4><p>产品顾问 · 壹脉科技</p><div class="lines"><i style="width:72%"></i><i style="width:52%"></i></div></div><div class="tpl-meta">科技风<span>行业模板</span></div></article><article class="tpl-card" data-cat="行业模板"><div class="tpl-face" style="background:linear-gradient(150deg,#7a3b2e,#d98a5f)"><div class="ava">刘</div><h4>刘洋</h4><p>家居顾问 · 壹脉科技</p><div class="lines"><i style="width:72%"></i><i style="width:52%"></i></div></div><div class="tpl-meta">家装暖居<span>行业模板</span></div></article><article class="tpl-card" data-cat="行业模板"><div class="tpl-face" style="background:linear-gradient(150deg,#123524,#1d9d78)"><div class="ava">周</div><h4>周宁</h4><p>理财顾问 · 壹脉科技</p><div class="lines"><i style="width:72%"></i><i style="width:52%"></i></div></div><div class="tpl-meta">金融稳重<span>行业模板</span></div></article><article class="tpl-card" data-cat="传统简约"><div class="tpl-face" style="background:linear-gradient(150deg,#4a7dd6,#9db9ee)"><div class="ava">吴</div><h4>吴桐</h4><p>商务顾问 · 壹脉科技</p><div class="lines"><i style="width:72%"></i><i style="width:52%"></i></div></div><div class="tpl-meta">清爽白蓝<span>传统简约</span></div></article><article class="tpl-card" data-cat="传统简约"><div class="tpl-face" style="background:linear-gradient(150deg,#5b6b82,#a7b4c8)"><div class="ava">郑</div><h4>郑好</h4><p>运营顾问 · 壹脉科技</p><div class="lines"><i style="width:72%"></i><i style="width:52%"></i></div></div><div class="tpl-meta">晨雾灰<span>传统简约</span></div></article></div>
+        <div class="industry-links">
+          <a href="industry-law.html">律师行业<span>专业资料上云，客户查看有记录</span></a>
+          <a href="industry-home.html">家装行业<span>产品案例集中展示，长周期跟进</span></a>
+          <a href="industry-finance.html">金融行业<span>统一团队形象，客户沉淀企业池</span></a>
+          <a href="industry-media.html">传媒行业<span>企业动态与案例，见面后继续看</span></a>
+        </div>
+      </section>
+
+      <section class="extra" id="compare" aria-labelledby="compare-title" style="background:#fffdfa">
+        <div class="extra-head"><span class="upcoming-eyebrow">COMPARE / 对比</span><h2 class="section-heading" id="compare-title">普通电子名片，<br>和壹脉差在哪？</h2></div>
+        <div class="compare-wrap"><table class="compare"><thead><tr><th></th><th>普通电子名片</th><th>壹脉销客</th></tr></thead><tbody>
+          <tr><th>交换之后</th><td>存下联系方式，就结束了</td><td class="yimai">访客雷达通知，知道谁在看、看了什么</td></tr>
+          <tr><th>资料分享</th><td>文件散在微信和网盘里反复发</td><td class="yimai">云盘空间统一管理，整份或单文件一键分享</td></tr>
+          <tr><th>客户跟进</th><td>靠个人微信和记忆</td><td class="yimai">标签、跟进记录、AI 洞察、Boss 雷达</td></tr>
+          <tr><th>团队管理</th><td>每人一张，各自维护</td><td class="yimai">统一模板与品牌，客户沉淀在企业池</td></tr>
+          <tr><th>成交闭环</th><td>没有商城与订单</td><td class="yimai">裂变商城、产品中心、在线购买</td></tr>
+          <tr><th>创建门槛</th><td>先注册企业、填一堆信息</td><td class="yimai">个人免建企业，微信头像昵称快速生成</td></tr>
+        </tbody></table></div>
+      </section>
+
+      <section class="extra" id="depth" aria-labelledby="depth-title">
+        <div class="extra-head"><span class="upcoming-eyebrow">PRODUCT / 产品深度</span><h2 class="section-heading" id="depth-title">名片背后，<br>是一整套系统。</h2><p>商城、CRM、Boss 雷达与 IM 沟通，界面示意 <span class="demo-tag">测试数据</span></p></div>
+        <div class="depth-grid">
+          <article class="depth-card"><div class="mock" style="background:linear-gradient(150deg,#ffe4e6,#fff1f2)"><div class="row"><span>产品中心</span><span>上架中</span></div><div class="row"><span>智能名片年卡</span><span>¥—</span></div><div class="row"><span>云盘扩容包</span><span>¥—</span></div><div class="bar"><i style="width:68%"></i></div></div><h4>裂变商城</h4><p>产品中心、优惠券、拼团秒杀，名片里直接卖货。</p></article>
+          <article class="depth-card"><div class="mock" style="background:linear-gradient(150deg,#dbeafe,#eff6ff)"><div class="row"><span>客户跟进</span><span>今日 6</span></div><div class="row"><span>陈晓 · 已查看方案</span><span>高意向</span></div><div class="row"><span>李然 · 待回访</span><span>明天</span></div><div class="bar"><i style="width:82%"></i></div></div><h4>智能 CRM</h4><p>标签、跟进记录与成交预测，客户不再靠记忆。</p></article>
+          <article class="depth-card"><div class="mock" style="background:linear-gradient(150deg,#ede9fe,#f5f3ff)"><div class="row"><span>Boss 雷达</span><span>本周</span></div><div class="row"><span>团队新增客户</span><span>+128</span></div><div class="row"><span>销售排行</span><span>TOP 3</span></div><div class="bar"><i style="width:74%"></i></div></div><h4>Boss 雷达</h4><p>团队进展、销售排行与财务统计，老板一目了然。</p></article>
+          <article class="depth-card"><div class="mock" style="background:linear-gradient(150deg,#dcfce7,#f0fdf4)"><div class="row"><span>IM 沟通</span><span>未读 2</span></div><div class="row"><span>您好，想了解企业版</span><span>刚刚</span></div><div class="row"><span>方案发您了，请查收</span><span>已读</span></div><div class="bar"><i style="width:58%"></i></div></div><h4>IM 即时通讯</h4><p>不是微信好友，也能从名片直接发起聊天。</p></article>
+        </div>
+      </section>
+
+      <section class="extra" id="evidence" aria-labelledby="evidence-title" style="background:#fffdfa">
+        <div class="extra-head"><span class="upcoming-eyebrow">RESULTS / 使用成效</span><h2 class="section-heading" id="evidence-title">相遇之后，<br>真的有下文。</h2><p>以下数字与引用为演示占位 <span class="demo-tag">测试数据</span>，正式上线替换为客户授权的真实成效。</p></div>
+        <div class="evidence-grid">
+          <article class="evidence-card"><div class="num">+38<small>%</small></div><p>访客查看名片后的跟进转化提升（示例口径：查看后 24 小时内发起沟通占比）。</p></article>
+          <article class="evidence-card"><div class="num">6<small> 小时/周</small></div><p>销售每周少花在找资料、重复发文件上的时间，云盘统一分享（示例）。</p></article>
+          <article class="evidence-card"><blockquote>“以前展会加完微信就没下文，现在谁看了方案我都知道，跟进时机完全不一样。”</blockquote><div class="who">某家装团队销售负责人 · 示例引用（测试数据）</div></article>
+        </div>
+      </section>
+
       <section class="service section" id="service" aria-labelledby="service-title">
         <div class="service-head">
           <div><span class="service-eyebrow">AI + 小程序 + CRM</span><h2 class="section-heading" id="service-title">不止一张名片，<br>是一套获客系统。</h2></div>
@@ -781,17 +912,28 @@
         </div>
       </section>
 
+
+      <section class="extra" id="pricing" aria-labelledby="pricing-title">
+        <div class="extra-head"><span class="upcoming-eyebrow">PRICING / 获取报价</span><h2 class="section-heading" id="pricing-title">先告诉我们团队规模，<br>再给你准确报价。</h2><p>壹脉按使用方式与团队规模报价，不玩先低价后加项。留下需求，顾问会按个人、企业或贴牌部署分别核算。</p></div>
+        <div class="price-grid">
+          <article class="price-card"><h4>个人版</h4><div class="who">个人顾问、自由职业者，先把名片用起来。</div><div class="ask">获取报价</div><ul><li>个人免建企业快速创建</li><li>多类名片模板与分享卡片</li><li>访客雷达与查看通知</li><li>云盘空间基础容量</li></ul><button class="btn btn-primary" type="button" data-quote="个人版">获取个人版报价</button></article>
+          <article class="price-card hot"><h4>企业版</h4><div class="who">销售团队统一形象、统一获客、统一沉淀。</div><div class="ask">获取报价</div><ul><li>团队名片与品牌统一管理</li><li>智能 CRM、Boss 雷达、销售排行</li><li>云盘空间扩容与企业资料库</li><li>裂变商城与产品中心</li><li>专人服务与运营指导</li></ul><button class="btn" type="button" data-quote="企业版">获取企业版报价</button></article>
+          <article class="price-card"><h4>贴牌 / 独立部署</h4><div class="who">服务商与平台方，做自己的智能名片产品。</div><div class="ask">获取报价</div><ul><li>贴牌定制与品牌独立</li><li>独立部署、出售源码可选</li><li>代理加盟与部署上线支持</li><li>按规模核算授权与服务</li></ul><button class="btn btn-primary" type="button" data-quote="贴牌/独立部署">获取合作报价</button></article>
+        </div>
+        <p class="upcoming-note">云盘容量、扩容与各项权益以正式报价方案为准；也可直接拨打 028-65731131 咨询。</p>
+      </section>
+
       <section class="faq section" id="faq" aria-labelledby="faq-title">
         <div class="faq-side"><h2 id="faq-title">现在还有疑问？<br>我们慢慢聊。</h2><p>关于创建、分享和管理电子名片，你关心的事，都可以从这里开始了解。</p></div>
         <div class="faq-list">
-          <details open><summary>我不太懂技术，也能设置好吗？</summary><p>可以。填写基本信息后，就能开始制作名片；如果需要设计或配置上的帮助，可以联系服务团队。演示页面尚未接入客服入口。</p></details>
+          <details open><summary>我不太懂技术，也能设置好吗？</summary><p>可以。填写基本信息后，就能开始制作名片；如果需要设计或配置上的帮助，可以联系服务团队。也可以在获取报价表单里留下问题，顾问会回电解答。</p></details>
           <details><summary>对方需要安装应用或硬件吗？</summary><p>不需要额外硬件。壹脉以微信小程序名片为核心，扫码或转发即可分享；对方查看、保存和继续沟通，都在手机里完成。</p></details>
           <details><summary>它和普通电子名片有什么不同？</summary><p>普通电子名片主要解决交换；壹脉把智能名片、客户雷达、裂变商城和企业管理做成一套系统，从获客、转化到客户沉淀都能接上。</p></details>
           <details><summary>电子名片和传统名片有什么不同？</summary><p>纸质名片完成的是一次交换；电子名片还能持续更新信息、展示更多内容，并为后续联系留下线索。不必反复印刷，也更容易在手机里找回那次相遇。</p></details>
           <details><summary>可以贴牌、独立部署或买源码吗？</summary><p>可以。老官网提供系统租用、贴牌定制、独立部署、代理加盟、出售源码与部署上线等合作方式，适合企业自用和服务商交付。</p></details>
             <details><summary>云盘空间可以放什么资料？</summary><p>云盘空间支持视频、图片和文章统一上云，可分组管理、保存草稿，并将整份资料或单个文件通过微信分享给客户；PC CRM 与小程序资料保持一致，容量可扩容。具体容量与权益以实际套餐配置为准。</p></details>
           <details><summary>创建名片必须先创建企业吗？</summary><p>简化后的创建流程区分个人使用和企业使用：个人可直接用微信头像和昵称生成名片初版，公司信息选填；企业创建完成后可一键生成默认名片，再选择模板并预览分享卡片。</p></details>
-        <p class="faq-more">还有其他问题？请阅读<a href="faq.html">完整常见问题解答</a>或<button type="button" data-demo-faq="chat">开始在线聊天</button>。</p>
+        <p class="faq-more">还有其他问题？请阅读<a href="faq.html">完整常见问题解答</a>或<button type="button" data-demo-faq="chat">留下问题获取回电</button>。</p>
         </div>
       </section>
 
@@ -811,8 +953,31 @@
 
   <footer class="wrap footer">
     <div class="footer-main"><div><a class="brand" href="#top" aria-label="壹脉销客，回到页面顶部"><span class="brand-mark" aria-hidden="true">壹</span><span class="brand-name">壹脉销客<small>让相遇有下文</small></span></a><p class="footer-slogan">让每一次相遇，<br>都成为下一段关系的开始。</p></div><div class="footer-links"><div><strong>探索壹脉</strong><a href="#features">产品亮点</a><a href="#scenes">使用场景</a><a href="stories.html">客户故事</a></div><div><strong>了解更多</strong><a href="#service">合作方式</a><a href="faq.html">常见问题</a><a href="#start">开始体验</a></div><div><strong>联系壹脉</strong><a href="tel:02865731131">028-65731131</a><a href="tel:17380144191">17380144191</a><a href="tel:18081916514">18081916514</a></div></div></div>
-    <div class="footer-bottom"><span>© 2026 壹脉销客 · 新版官网</span><span>客户与产品信息整理自老官网；注册入口接入前，按钮仍为演示。</span></div>
+    <div class="footer-bottom"><span>© 2026 壹脉销客 · 新版官网</span><span><a href="privacy.html">隐私政策</a> · <a href="terms.html">用户协议</a> · 蜀ICP备00000000号-1（示例）</span></div>
   </footer>
+
+  <div class="modal-backdrop" id="cta-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <button class="modal-close" type="button" data-close-modal aria-label="关闭">×</button>
+      <div class="modal-grid">
+        <div>
+          <h3 id="modal-title">扫码体验，<br>或留下需求。</h3>
+          <p class="sub">微信扫一扫打开演示名片，先看看客户眼里的样子。当前二维码为演示占位 <span class="demo-tag">测试数据</span>，正式上线替换为小程序码。</p>
+          <div class="modal-qr"><img src="assets/demo-qr.svg" width="190" height="190" alt="演示二维码占位"><p class="sub">壹脉销客 · 演示名片</p></div>
+          <p class="sub">也可以直接拨打 <a href="tel:02865731131">028-65731131</a>。</p>
+        </div>
+        <form class="quote-form" id="quote-form">
+          <label>想了解的方案<select name="plan" id="quote-plan"><option>个人版</option><option>企业版</option><option>贴牌/独立部署</option><option>还不确定，想先咨询</option></select></label>
+          <div class="two"><label>姓名<input name="name" required placeholder="怎么称呼您"></label><label>手机号<input name="phone" required inputmode="tel" placeholder="用于回电报价"></label></div>
+          <div class="two"><label>公司 / 团队<input name="company" placeholder="选填"></label><label>团队规模<select name="size"><option>1 人</option><option>2–10 人</option><option>11–50 人</option><option>50 人以上</option></select></label></div>
+          <label>需求备注<textarea name="need" rows="3" placeholder="比如：销售团队 20 人，想统一名片并沉淀客户"></textarea></label>
+          <button class="btn btn-primary" type="submit" style="justify-content:center">提交，获取报价</button>
+          <div class="form-ok" id="form-ok">已收到（演示表单，尚未真正提交）。正式上线后将进入 CRM 并由顾问回电；现在可先拨打 028-65731131。</div>
+          <p class="form-note">演示表单不会发送或保存您填写的信息；正式上线时接入 CRM 线索池。</p>
+        </form>
+      </div>
+    </div>
+  </div>
   <div class="demo-toast" id="demo-toast" role="status" aria-live="polite"></div>
   <script>
     (function () {
@@ -821,7 +986,7 @@
       document.querySelectorAll('[data-demo-cta], [data-demo-faq]').forEach(function (button) {
         button.addEventListener('click', function () {
           var faqAction = button.getAttribute('data-demo-faq');
-          toast.textContent = faqAction === 'chat' ? '在线聊天入口尚未接入。' : '这是首页视觉 Demo，免费注册入口尚未接入。';
+          toast.textContent = '扫码体验演示名片，或留下需求获取报价。';
           toast.classList.add('visible');
           clearTimeout(timer);
           timer = setTimeout(function () { toast.classList.remove('visible'); }, 3500);
@@ -832,6 +997,25 @@
         link.addEventListener('click', function () { mobileNav.open = false; });
       });
     }());
+  </script>
+
+  <script>
+    (function(){
+      var modal=document.getElementById('cta-modal');
+      var plan=document.getElementById('quote-plan');
+      function open(p){ if(p&&plan) plan.value=p; modal.classList.add('open'); document.body.style.overflow='hidden'; if(window.yimaiTrack) yimaiTrack('cta_open',{plan:p||''}); }
+      function close(){ modal.classList.remove('open'); document.body.style.overflow=''; }
+      document.querySelectorAll('[data-demo-cta],[data-demo-faq]').forEach(function(b){ b.addEventListener('click',function(e){ e.preventDefault(); open(''); }); });
+      document.querySelectorAll('[data-quote]').forEach(function(b){ b.addEventListener('click',function(){ open(b.getAttribute('data-quote')); }); });
+      modal.addEventListener('click',function(e){ if(e.target===modal||e.target.hasAttribute('data-close-modal')) close(); });
+      document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
+      document.getElementById('quote-form').addEventListener('submit',function(e){ e.preventDefault(); document.getElementById('form-ok').style.display='block'; if(window.yimaiTrack) yimaiTrack('quote_submit_demo',{}); });
+      document.querySelectorAll('.tpl-filters button').forEach(function(btn){ btn.addEventListener('click',function(){
+        document.querySelectorAll('.tpl-filters button').forEach(function(x){x.classList.remove('active');}); btn.classList.add('active');
+        var f=btn.getAttribute('data-filter');
+        document.querySelectorAll('.tpl-card').forEach(function(c){ c.classList.toggle('hide', f!=='全部' && c.getAttribute('data-cat')!==f); });
+      }); });
+    })();
   </script>
 </body>
 </html>
