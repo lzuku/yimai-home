@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="浏览壹脉销客官网 Demo 中的客户故事，了解电子名片、联系人管理与品牌展示的使用场景。">
+  <meta name="description" content="壹脉销客客户故事：小成家居、闽南信用社、成都猫头鹰传媒等老官网公开客户，如何用智能名片、客户雷达与 CRM 延续每一次相遇。">
   <title>客户故事 · 壹脉销客</title>
   <style>
     :root { --navy: #092c7e; --navy-deep: #071c51; --blue: #2759d6; --ink: #122040; --muted: #58677f; --paper: #f4f6fb; --white: #fff; --line: #dfe5f1; --ice: #e8efff; --content-width: 1180px; }
@@ -63,6 +63,42 @@
     .stories-end h2 { margin: 0 0 12px; color: var(--navy-deep); font-size: clamp(30px, 3vw, 43px); line-height: 1.35; }
     .stories-end p { max-width: 650px; margin: 0 0 24px; color: #506079; font-size: 15px; line-height: 1.8; }
     .return-link { min-height: 52px; padding-inline: 24px; font-size: 14px; }
+
+    .stories-end { --hand-y: 0px; --chip-y: 0px; --hand-rotate: 0deg; overflow: hidden; }
+    .stories-end-inner { position: relative; display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(340px, .98fr); gap: clamp(28px, 5vw, 72px); align-items: center; min-height: 560px; padding: clamp(42px, 5vw, 68px); overflow: hidden; }
+    .stories-end-copy { position: relative; z-index: 2; }
+    .stories-end-eyebrow { display: block; margin-bottom: 18px; color: var(--blue); font-size: 12px; font-weight: 800; letter-spacing: .18em; }
+    .stories-end h2 { font-size: clamp(38px, 4vw, 58px); line-height: 1.28; }
+    .stories-end p { max-width: 560px; font-size: 16px; }
+    .stories-end-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .stories-start-link { min-height: 52px; padding-inline: 24px; border: 1px solid #b9cbed; border-radius: 100px; display: inline-flex; align-items: center; justify-content: center; gap: 14px; background: rgba(255,255,255,.72); color: var(--navy); font-size: 14px; font-weight: 700; transition: background .2s ease, transform .2s ease; }
+    .stories-start-link:hover { background: #fff; transform: translateY(-2px); }
+    .stories-end-note { margin-top: 22px; color: #61739a; font-size: 13px; line-height: 1.7; }
+    .hand-visual { position: relative; z-index: 1; height: min(620px, 72vh); min-height: 500px; margin: -34px -34px -34px 0; overflow: hidden; border-radius: 28px; background: linear-gradient(180deg, #eef5ff, #7fb0f2 58%, #1746a6); box-shadow: 0 24px 54px rgba(9,44,126,.18); isolation: isolate; }
+    .hand-visual::before { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(90deg, rgba(231,238,251,.34), transparent 34%), linear-gradient(180deg, rgba(255,255,255,.12), transparent 42%, rgba(7,28,81,.12)); pointer-events: none; }
+    .hand-image { position: absolute; left: 50%; top: 50%; width: 118%; height: 132%; max-width: none; object-fit: cover; object-position: 50% 58%; transform: translate(-50%, calc(-50% + var(--hand-y))) rotate(var(--hand-rotate)) scale(1.04); will-change: transform; }
+    .hand-chip { position: absolute; z-index: 3; display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1px solid rgba(255,255,255,.72); border-radius: 999px; background: rgba(255,255,255,.88); color: var(--navy); box-shadow: 0 12px 28px rgba(7,28,81,.16); backdrop-filter: blur(10px); font-size: 13px; font-weight: 800; transform: translateY(var(--chip-y)); will-change: transform; }
+    .hand-chip::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #1d9d78; box-shadow: 0 0 0 5px rgba(29,157,120,.14); }
+    .hand-chip-a { left: 24px; top: 72px; }
+    .hand-chip-b { right: 22px; top: 178px; }
+    .hand-chip-c { left: 34px; bottom: 76px; }
+    @media (max-width: 900px) {
+      .stories-end-inner { grid-template-columns: 1fr; min-height: 0; }
+      .hand-visual { height: 520px; min-height: 460px; margin: 4px 0 0; }
+    }
+    @media (max-width: 760px) {
+      .stories-end-inner { padding: 40px 28px; }
+      .stories-end h2 { font-size: clamp(31px, 8.6vw, 36px); }
+      .hand-visual { height: 470px; min-height: 420px; border-radius: 24px; }
+      .hand-chip-a { left: 16px; top: 42px; }
+      .hand-chip-b { right: 14px; top: 138px; }
+      .hand-chip-c { left: 18px; bottom: 52px; }
+    }
+    @media (max-width: 420px) {
+      .stories-end-actions a { width: 100%; }
+      .hand-visual { height: 430px; min-height: 390px; }
+      .hand-chip { padding: 8px 11px; font-size: 12px; }
+    }
     .footer { padding: 70px 5px 36px; }
     .footer-main { display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; }
     .footer .brand-name { font-size: 24px; }
@@ -120,16 +156,60 @@
   <main id="main">
     <section class="stories-hero" aria-labelledby="page-title"><span class="eyebrow">CUSTOMER STORIES / 壹脉销客</span><h1 id="page-title">每一次相遇，<br>都有值得继续的故事。</h1><p>从交换名片到认识一个人，再到下一次对话。看看不同场景里，一张电子名片可以如何展开。</p></section>
     <div class="stories-panel">
-      <p class="panel-intro">以下故事、公司名称及人物均为官网版式演示，尚非经核实或授权的客户案例。点击任一故事，可查看对应的案例详情构想。</p>
+      <p class="panel-intro">以下三家客户与所属行业来自壹脉销客老官网公开案例。详情页按行业场景整理智能名片、客户雷达与 CRM 的使用方式；真实成效数据，正式发布前再补入核实。</p>
       <div class="story-list">
-        <article class="story-card" aria-labelledby="story-media-title"><div class="story-visual" aria-hidden="true"><span class="visual-label">媒体行业 · 场景演示</span><span class="visual-word">让每一次<br>认识都有下文。</span><span class="visual-index">STORY 01 / 03</span></div><div class="story-body"><span class="story-type">联系人管理 · 演示案例</span><h2 id="story-media-title">成都猫头鹰传媒公司</h2><blockquote>“联系人同步更顺畅，拓展人脉不再被重复录入打断。”</blockquote><p>从现场认识新朋友，到会后整理联系线索。这个场景关注的是：如何把交换名片的那一刻，顺畅地接到下一次沟通。</p><a class="story-link" href="case-detail.html">阅读案例研究 <span class="arrow" aria-hidden="true">↗</span></a></div></article>
-        <article class="story-card" aria-labelledby="story-home-title"><div class="story-visual" aria-hidden="true"><span class="visual-label">家居行业 · 场景演示</span><span class="visual-word">从一次见面，<br>走向长久联系。</span><span class="visual-index">STORY 02 / 03</span></div><div class="story-body"><span class="story-type">客户跟进 · 演示案例</span><h2 id="story-home-title">小成家居</h2><blockquote>“从交换名片到管理客户，整个过程终于能连成一条线。”</blockquote><p>当客户关系需要持续经营，散落的名片与对话容易失去上下文。这个场景展示的是：把联系与跟进放在同一条线上。</p><a class="story-link" href="case-home.html">阅读案例研究 <span class="arrow" aria-hidden="true">↗</span></a></div></article>
-        <article class="story-card" aria-labelledby="story-identity-title"><div class="story-visual" aria-hidden="true"><span class="visual-label">品牌表达 · 场景演示</span><span class="visual-word">第一印象，<br>不必千篇一律。</span><span class="visual-index">STORY 03 / 03</span></div><div class="story-body"><span class="story-type">名片展示 · 演示案例</span><h2 id="story-identity-title">成都猫头鹰传媒</h2><blockquote>“有了自己的名片样子，客户和合作伙伴更容易记住我们。”</blockquote><p>一张名片不只是联系方式，也是一种介绍自己的方式。这个场景聚焦名片版式与内容如何承接品牌表达。</p><a class="story-link" href="case-identity.html">阅读案例研究 <span class="arrow" aria-hidden="true">↗</span></a></div></article>
+        <article class="story-card" aria-labelledby="story-media-title"><div class="story-visual" aria-hidden="true"><span class="visual-label">传媒行业 · 老官网公开案例</span><span class="visual-word">让每一次<br>认识都有下文。</span><span class="visual-index">STORY 01 / 03</span></div><div class="story-body"><span class="story-type">企业动态 · 访客雷达 · IM 沟通</span><h2 id="story-media-title">成都猫头鹰传媒公司</h2><blockquote>把企业动态、产品案例和联系方式，装进同一张名片。</blockquote><p>传媒团队经常在活动与合作交流中认识新朋友。名片被查看后，访客记录与沟通入口一起回来，下一次开口不再靠回忆。</p><a class="story-link" href="case-detail.html">阅读案例研究 <span class="arrow" aria-hidden="true">↗</span></a></div></article>
+        <article class="story-card" aria-labelledby="story-home-title"><div class="story-visual" aria-hidden="true"><span class="visual-label">家装行业 · 老官网公开案例</span><span class="visual-word">从一次见面，<br>走向长久联系。</span><span class="visual-index">STORY 02 / 03</span></div><div class="story-body"><span class="story-type">产品中心 · 客户标签 · Boss 雷达</span><h2 id="story-home-title">小成家居</h2><blockquote>从一次见面，到下一次上门，线索不散落。</blockquote><p>家居沟通往往需要多次交流。客户看过的产品、留下的需求和跟进记录放在同一条线上，团队接手时也有上下文。</p><a class="story-link" href="case-home.html">阅读案例研究 <span class="arrow" aria-hidden="true">↗</span></a></div></article>
+        <article class="story-card" aria-labelledby="story-finance-title"><div class="story-visual" aria-hidden="true"><span class="visual-label">金融行业 · 老官网公开案例</span><span class="visual-word">让每一次服务，<br>都有迹可循。</span><span class="visual-index">STORY 03 / 03</span></div><div class="story-body"><span class="story-type">统一名片 · 访客通知 · 客户沉淀</span><h2 id="story-finance-title">闽南信用社</h2><blockquote>网点、拜访、活动现场，团队用同一张电子名片介绍自己。</blockquote><p>金融服务更看重统一形象与客户资产沉淀。客户经理分享名片后，访客记录回到团队后台，关系不只留在个人手机里。</p><a class="story-link" href="case-identity.html">阅读案例研究 <span class="arrow" aria-hidden="true">↗</span></a></div></article>
       </div>
-      <p class="stories-note">注：首页所展示的指标和引述仅用于视觉 Demo，不代表真实客户评价或已验证的业务成果。正式发布案例前，请核实内容并取得授权。</p>
+      <p class="stories-note">注：客户名称与行业整理自老官网公开页面；页面中的场景描述用于说明产品用法，不冒充客户原话。正式发布前请确认客户授权，并补入可核实的成效数据。</p>
     </div>
-    <section class="stories-end" aria-labelledby="stories-end-title"><div class="stories-end-inner"><h2 id="stories-end-title">你的下一段故事，从相遇开始。</h2><p>回到首页，了解电子名片、联系人管理和后续跟进的产品构想。</p><a class="return-link" href="index.html">返回首页 <span class="arrow" aria-hidden="true">↗</span></a></div></section>
+    <section class="stories-end" aria-labelledby="stories-end-title" data-hand-parallax>
+      <div class="stories-end-inner">
+        <div class="stories-end-copy">
+          <span class="stories-end-eyebrow">NEXT STORY / 下一段故事</span>
+          <h2 id="stories-end-title">你的下一段故事，<br>从相遇开始。</h2>
+          <p>递出一张名片，只是开始。对方扫码、保存、查看产品，你收到雷达通知，再把这次相遇带进下一次沟通——关系就是这样走得更远。</p>
+          <div class="stories-end-actions">
+            <a class="return-link" href="index.html#start">免费创建名片 <span class="arrow" aria-hidden="true">↗</span></a>
+            <a class="stories-start-link" href="index.html#service">查看合作方式 <span class="arrow" aria-hidden="true">↗</span></a>
+          </div>
+          <p class="stories-end-note">系统租用 · 贴牌定制 · 独立部署 · 代理加盟<br>咨询热线：<a href="tel:02865731131">028-65731131</a></p>
+        </div>
+        <div class="hand-visual">
+          <img class="hand-image" src="assets/hand-holding-card.webp" width="900" height="1188" alt="一只手捏着深蓝色壹脉电子名片，卡面带有头像与二维码感图形" loading="lazy">
+          <span class="hand-chip hand-chip-a" aria-hidden="true">扫码交换</span>
+          <span class="hand-chip hand-chip-b" aria-hidden="true">保存联系人</span>
+          <span class="hand-chip hand-chip-c" aria-hidden="true">雷达通知 · 跟进提醒</span>
+        </div>
+      </div>
+    </section>
   </main>
-  <footer class="wrap footer"><div class="footer-main"><div><a class="brand" href="index.html" aria-label="壹脉销客，返回首页"><span class="brand-mark" aria-hidden="true">壹</span><span class="brand-name">壹脉销客<small>让相遇有下文</small></span></a><p class="footer-slogan">让每一次相遇，<br>都成为下一段关系的开始。</p></div><div class="footer-links"><div><strong>探索壹脉</strong><a href="index.html#features">产品亮点</a><a href="index.html#scenes">使用场景</a><a href="stories.html" aria-current="page">客户故事</a></div><div><strong>了解更多</strong><a href="faq.html">常见问题</a><a href="index.html#start">开始体验</a></div></div></div><div class="footer-bottom"><span>© 2026 壹脉销客 · 官网视觉 Demo</span><span>案例、人物与引述为演示内容，非正式上线页面。</span></div></footer>
+  <footer class="wrap footer"><div class="footer-main"><div><a class="brand" href="index.html" aria-label="壹脉销客，返回首页"><span class="brand-mark" aria-hidden="true">壹</span><span class="brand-name">壹脉销客<small>让相遇有下文</small></span></a><p class="footer-slogan">让每一次相遇，<br>都成为下一段关系的开始。</p></div><div class="footer-links"><div><strong>探索壹脉</strong><a href="index.html#features">产品亮点</a><a href="index.html#scenes">使用场景</a><a href="stories.html" aria-current="page">客户故事</a></div><div><strong>了解更多</strong><a href="faq.html">常见问题</a><a href="index.html#start">开始体验</a></div></div></div><div class="footer-bottom"><span>© 2026 壹脉销客 · 新版官网</span><span>客户信息整理自老官网，正式发布前请确认授权。</span></div></footer>
+
+  <script>
+    (function () {
+      var section = document.querySelector('[data-hand-parallax]');
+      if (!section || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var ticking = false;
+      function clamp(value, min, max) { return Math.min(max, Math.max(min, value)); }
+      function update() {
+        ticking = false;
+        var rect = section.getBoundingClientRect();
+        var viewport = window.innerHeight || document.documentElement.clientHeight;
+        var progress = clamp((viewport - rect.top) / (viewport + rect.height), 0, 1);
+        var centered = (progress - 0.5) * 2;
+        section.style.setProperty('--hand-y', (centered * -68).toFixed(1) + 'px');
+        section.style.setProperty('--chip-y', (centered * 28).toFixed(1) + 'px');
+        section.style.setProperty('--hand-rotate', (centered * -2).toFixed(2) + 'deg');
+      }
+      function requestUpdate() {
+        if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+      }
+      window.addEventListener('scroll', requestUpdate, { passive: true });
+      window.addEventListener('resize', requestUpdate);
+      update();
+    }());
+  </script>
 </body>
 </html>

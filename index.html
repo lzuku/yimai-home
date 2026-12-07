@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="壹脉销客官网首页视觉演示：让每一次相遇，都成为下一段关系的开始。">
+  <meta name="description" content="壹脉销客 AI 智能名片营销系统：AI + 小程序 + CRM，智能名片、客户雷达、裂变商城与企业管理，让每一次相遇都有下文。">
   <title>壹脉销客 · 让相遇有下文</title>
   <style>
     :root {
@@ -144,6 +144,153 @@
     .feature-card:nth-child(3) .feature-art-label::before { border-color: #c4aedb; }
     .feature-card:nth-child(even) .feature-copy { order: 2; }
     .feature-card:nth-child(even) .feature-art { order: 1; }
+
+
+    .feature-eyebrow { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 18px; color: var(--blue); font-size: 12px; font-weight: 800; letter-spacing: .16em; }
+    .feature-eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+    .feature-art:has(.feature-svg)::before { display: none; }
+    .feature-svg { position: relative; z-index: 1; display: block; width: min(114%, 610px); height: auto; overflow: visible; }
+    .feature-svg text { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; }
+    .svg-label { font-size: 15px; font-weight: 700; fill: #17345f; }
+    .svg-small { font-size: 12px; font-weight: 600; fill: #5b6d8c; }
+    .svg-float { animation: svgFloat 5.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .svg-float-delay { animation: svgFloat 5.8s ease-in-out -2s infinite; transform-box: fill-box; transform-origin: center; }
+    .svg-back-card-a { animation: svgBackA 6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .svg-back-card-b { animation: svgBackB 6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .svg-share-ring { animation: svgShareRing 2.8s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+    .svg-share-ring.delay { animation-delay: 1.4s; }
+    .svg-check-pop { animation: svgPop 3.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .svg-infinity { stroke-dasharray: 9 10; animation: svgDash 2.6s linear infinite; }
+    .svg-radar-ring { animation: svgRadarRing 4.2s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+    .svg-radar-ring.delay { animation-delay: 1.4s; }
+    .svg-radar-ring.delay2 { animation-delay: 2.8s; }
+    .svg-radar-sweep { animation: svgSweep 5.5s linear infinite; transform-box: view-box; transform-origin: 280px 198px; }
+    .svg-visitor { animation: svgVisitor 4.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .svg-visitor.delay { animation-delay: 1.1s; }
+    .svg-visitor.delay2 { animation-delay: 2.2s; }
+    .svg-intent-bar { animation: svgIntent 4.8s ease-in-out infinite; transform-box: fill-box; transform-origin: left center; }
+    .svg-template-left { animation: svgFanLeft 5.6s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom center; }
+    .svg-template-right { animation: svgFanRight 5.6s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom center; }
+    .svg-template-center { animation: svgFloat 5.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .svg-header-cycle { animation: svgHeaderCycle 7.2s ease-in-out infinite; }
+    .svg-swatch { animation: svgSwatch 3.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .svg-swatch.delay { animation-delay: 1.2s; }
+    .svg-swatch.delay2 { animation-delay: 2.4s; }
+    .svg-pipeline-path { stroke-dasharray: 8 9; animation: svgDash 2.4s linear infinite; }
+    .svg-pipeline-token { animation: svgToken 6.4s ease-in-out infinite; }
+    .svg-node-pulse { animation: svgNode 6.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .svg-kanban-card { animation: svgRise 5.2s ease-in-out infinite; }
+    .svg-kanban-card.delay { animation-delay: 1.2s; }
+    .svg-kanban-card.delay2 { animation-delay: 2.4s; }
+    .svg-chart-bar { animation: svgChart 4.6s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom center; }
+    .svg-chart-bar.delay { animation-delay: .7s; }
+    .svg-chart-bar.delay2 { animation-delay: 1.4s; }
+    @keyframes svgFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-11px); } }
+    @keyframes svgBackA { 0%,100% { transform: rotate(-9deg) translate(0,0); } 50% { transform: rotate(-13deg) translate(-12px,-8px); } }
+    @keyframes svgBackB { 0%,100% { transform: rotate(8deg) translate(0,0); } 50% { transform: rotate(12deg) translate(12px,-6px); } }
+    @keyframes svgShareRing { 0% { opacity: .75; transform: scale(.45); } 75%,100% { opacity: 0; transform: scale(1.45); } }
+    @keyframes svgPop { 0%,55%,100% { transform: scale(1); } 68% { transform: scale(1.16); } 82% { transform: scale(.98); } }
+    @keyframes svgDash { to { stroke-dashoffset: -38; } }
+    @keyframes svgRadarRing { 0% { opacity: .65; transform: scale(.42); } 80%,100% { opacity: 0; transform: scale(1.18); } }
+    @keyframes svgSweep { to { transform: rotate(360deg); } }
+    @keyframes svgVisitor { 0%,100% { opacity: .55; transform: scale(.94) translateY(4px); } 18%,58% { opacity: 1; transform: scale(1.04) translateY(-3px); } }
+    @keyframes svgIntent { 0%,100% { transform: scaleX(.45); } 55% { transform: scaleX(1); } }
+    @keyframes svgFanLeft { 0%,100% { transform: rotate(-10deg) translateX(0); } 50% { transform: rotate(-15deg) translateX(-14px); } }
+    @keyframes svgFanRight { 0%,100% { transform: rotate(10deg) translateX(0); } 50% { transform: rotate(15deg) translateX(14px); } }
+    @keyframes svgHeaderCycle { 0%,100% { fill: #2759d6; } 33% { fill: #7b5ca8; } 66% { fill: #1d8a76; } }
+    @keyframes svgSwatch { 0%,100% { transform: scale(1); } 45% { transform: scale(1.28); } }
+    @keyframes svgToken { 0%,8% { transform: translate(0,0); } 28% { transform: translate(112px,-18px); } 52% { transform: translate(224px,8px); } 76%,92% { transform: translate(336px,-22px); } 100% { transform: translate(0,0); } }
+    @keyframes svgNode { 0%,100% { transform: scale(1); } 50% { transform: scale(1.14); } }
+    @keyframes svgRise { 0%,100% { transform: translateY(8px); opacity: .78; } 50% { transform: translateY(-5px); opacity: 1; } }
+    @keyframes svgChart { 0%,100% { transform: scaleY(.62); } 55% { transform: scaleY(1); } }
+
+
+    .scene-video { background: radial-gradient(circle at 22% 18%, rgba(91,141,239,.5), transparent 34%), radial-gradient(circle at 82% 82%, rgba(29,157,120,.34), transparent 36%), linear-gradient(135deg, #102f77, #071c51); }
+    .scene-video::before { width: 560px; height: 560px; }
+    .scene-shot { position: absolute; width: 23%; max-width: 252px; aspect-ratio: 9 / 16.4; margin: 0; overflow: hidden; border: 7px solid #0d2149; border-radius: 30px; background: #fff; box-shadow: 0 28px 55px rgba(0,0,0,.32); animation: sceneFloat 6.4s ease-in-out infinite; }
+    .scene-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+    .scene-shot figcaption { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); white-space: nowrap; padding: 8px 14px; border-radius: 999px; background: rgba(7,28,81,.88); color: #fff; font-size: 13px; font-weight: 800; letter-spacing: .04em; box-shadow: 0 10px 24px rgba(0,0,0,.24); }
+    .scene-shot--card { left: 11%; top: 10%; transform: rotate(-4deg); }
+    .scene-shot--qr { left: 38.5%; top: 4%; z-index: 2; animation-delay: -2.1s; }
+    .scene-shot--ai { right: 11%; top: 10%; transform: rotate(4deg); animation-delay: -4.2s; }
+    @keyframes sceneFloat { 0%,100% { translate: 0 0; } 50% { translate: 0 -14px; } }
+    @media (max-width: 760px) {
+      .scene-video { aspect-ratio: 4 / 4.55; }
+      .scene-shot { width: 30.5%; border-width: 5px; border-radius: 21px; }
+      .scene-shot--card { left: 3.5%; top: 12%; }
+      .scene-shot--qr { left: 34.75%; top: 5%; }
+      .scene-shot--ai { right: 3.5%; top: 12%; }
+      .scene-shot figcaption { bottom: 9px; padding: 6px 9px; font-size: 10px; }
+    }
+
+
+    .upcoming { padding: 72px max(20px, calc((100% - var(--content-width)) / 2)) 84px; background: #fffdfa; }
+    .upcoming-head { display: flex; justify-content: space-between; align-items: end; gap: 36px; margin-bottom: 30px; }
+    .upcoming-head .section-heading { max-width: 720px; }
+    .upcoming-head p { max-width: 360px; margin: 0 0 6px; color: var(--muted); line-height: 1.85; font-size: 15px; }
+    .upcoming-eyebrow { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 16px; color: var(--blue); font-size: 12px; font-weight: 800; letter-spacing: .16em; }
+    .upcoming-eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+    .upcoming-grid { display: grid; grid-template-columns: 1.08fr .92fr; gap: 20px; }
+    .upcoming-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; overflow: hidden; min-height: 660px; padding: 38px; border-radius: 32px; border: 1px solid rgba(9,44,126,.09); }
+    .upcoming-card--drive { background: linear-gradient(145deg, #dbeafe, #e0f2fe 58%, #dcfce7); }
+    .upcoming-card--create { background: linear-gradient(145deg, #ede9fe, #fae8ff 58%, #ffe4e6); }
+    .upcoming-status { display: inline-flex; align-items: center; gap: 8px; padding: 8px 13px; border-radius: 999px; background: rgba(255,255,255,.82); color: #14705f; font-size: 12px; font-weight: 800; letter-spacing: .06em; }
+    .upcoming-status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #1d9d78; box-shadow: 0 0 0 5px rgba(29,157,120,.14); }
+    .upcoming-card--create .upcoming-status { color: #7b5ca8; }
+    .upcoming-card--create .upcoming-status::before { background: #7b5ca8; box-shadow: 0 0 0 5px rgba(123,92,168,.14); }
+    .upcoming-card h3 { max-width: 520px; margin: 24px 0 16px; color: var(--navy-deep); font-size: clamp(30px, 3vw, 44px); line-height: 1.35; letter-spacing: -.02em; }
+    .upcoming-card > p { max-width: 540px; margin: 0; color: #52617a; font-size: 15px; line-height: 1.9; }
+    .upcoming-points { display: flex; flex-wrap: wrap; gap: 9px; margin: 22px 0 0; padding: 0; list-style: none; }
+    .upcoming-points li { padding: 9px 13px; border: 1px solid rgba(255,255,255,.85); border-radius: 999px; background: rgba(255,255,255,.68); color: #31517f; font-size: 13px; font-weight: 700; }
+    .upcoming-visual { width: 100%; height: 238px; margin-top: auto; padding-top: 28px; }
+    .upcoming-svg { display: block; width: 100%; height: 100%; overflow: visible; }
+    .upcoming-svg text { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; }
+    .drive-file { animation: svgFloat 5.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .drive-file.delay { animation-delay: -1.8s; }
+    .drive-file.delay2 { animation-delay: -3.6s; }
+    .drive-upload { stroke-dasharray: 7 8; animation: svgDash 2.2s linear infinite; }
+    .create-step { animation: svgVisitor 5.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .create-step.delay { animation-delay: 1.3s; }
+    .create-step.delay2 { animation-delay: 2.6s; }
+    .upcoming-note { margin: 18px 5px 0; color: #6f7d94; font-size: 12px; line-height: 1.7; }
+    @media (max-width: 900px) { .upcoming-grid { grid-template-columns: 1fr; } .upcoming-card { min-height: 640px; } }
+    @media (max-width: 760px) {
+      .upcoming { padding: 48px 20px 56px; }
+      .upcoming-head { display: block; }
+      .upcoming-head p { margin-top: 16px; }
+      .upcoming-card { min-height: 680px; padding: 30px 26px; }
+      .upcoming-visual { height: 230px; }
+    }
+
+    .service { position: relative; z-index: 5; padding: 76px max(20px, calc((100% - var(--content-width)) / 2)); background: var(--navy-deep); color: #eef4ff; }
+    .faq { z-index: 6; }
+    .closing { z-index: 7; }
+    .service-head { display: flex; justify-content: space-between; align-items: end; gap: 36px; margin-bottom: 34px; }
+    .service-head .section-heading { color: #fff; max-width: 700px; }
+    .service-head p { max-width: 390px; margin: 0 0 6px; color: #b9c9e8; line-height: 1.85; font-size: 15px; }
+    .service-eyebrow { display: block; margin-bottom: 16px; color: #8fb2ff; font-size: 12px; font-weight: 800; letter-spacing: .18em; }
+    .system-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; }
+    .system-card { min-height: 230px; padding: 26px; border: 1px solid rgba(255,255,255,.14); border-radius: 24px; background: rgba(255,255,255,.06); }
+    .system-card span { color: #8fb2ff; font: 800 12px Arial, sans-serif; letter-spacing: .14em; }
+    .system-card h3 { margin: 34px 0 12px; color: #fff; font-size: 24px; }
+    .system-card p { margin: 0; color: #c3d2ee; font-size: 14px; line-height: 1.85; }
+    .service-bottom { display: grid; grid-template-columns: 1.35fr .85fr; gap: 16px; margin-top: 16px; }
+    .service-panel { padding: 26px; border-radius: 24px; background: #fff; color: var(--ink); }
+    .service-panel h3 { margin: 0 0 16px; color: var(--navy-deep); font-size: 20px; }
+    .service-chips { display: flex; flex-wrap: wrap; gap: 9px; }
+    .service-chips span { padding: 9px 13px; border: 1px solid #d7e2f4; border-radius: 999px; background: #f4f8ff; color: #31517f; font-size: 13px; font-weight: 700; }
+    .service-panel p { margin: 16px 0 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
+    .service-hotline { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 14px; }
+    .service-hotline a { color: var(--navy); font-weight: 800; }
+    @media (max-width: 980px) { .system-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+    @media (max-width: 760px) {
+      .service { padding: 52px 20px; }
+      .service-head { display: block; }
+      .service-head p { margin-top: 16px; }
+      .system-grid, .service-bottom { grid-template-columns: 1fr; }
+      .system-card { min-height: 0; }
+      .system-card h3 { margin-top: 22px; }
+    }
 
     .cases { min-height: max(720px, calc(100svh - 40px)); padding: 64px max(20px, calc((100% - var(--content-width)) / 2)); background: #dce6f8; display: flex; flex-direction: column; justify-content: center; }
     .cases-head { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin: 0 5px 32px; }
@@ -322,6 +469,7 @@
       <nav class="desktop-nav" aria-label="主导航">
         <a href="#features">产品亮点</a>
         <a href="#scenes">真实场景</a>
+        <a href="#upcoming">新功能</a>
         <a href="stories.html">客户故事</a>
         <a href="#faq">常见问题</a>
       </nav>
@@ -331,6 +479,7 @@
         <nav class="mobile-nav-content" aria-label="移动端导航">
           <a href="#features">产品亮点</a>
           <a href="#scenes">真实场景</a>
+          <a href="#upcoming">新功能</a>
           <a href="stories.html">客户故事</a>
           <a href="#faq">常见问题</a>
           <a href="#start">免费体验</a>
@@ -345,38 +494,38 @@
         <div class="hero-copy">
 
           <h1 id="hero-title">最好的机会，<br>不在<span>电脑桌前。</span></h1>
-          <p class="hero-text">一次偶然的相遇，一个共同的想法，一段值得延续的对话。壹脉记住那些重要的细节，让初次见面的故事，往后还有下文。</p>
+          <p class="hero-text">一次偶然的相遇，一个共同的想法，一段值得延续的对话。壹脉销客以 <strong>AI + 小程序 + CRM</strong> 记住重要细节，让初次见面的故事，往后还有下文。</p>
           <div class="hero-actions">
             <button class="btn btn-primary" type="button" data-demo-cta>开始免费试用 <span class="arrow" aria-hidden="true">↗</span></button>
             <a class="btn btn-outline" href="#scenes">看看它如何工作 <span class="arrow" aria-hidden="true">↘</span></a>
           </div>
-          <div class="hero-note">交换联系方式，只是关系的开始。</div>
+          <div class="hero-note">智能名片 · 客户雷达 · 云盘空间 · 企业管理</div>
         </div>
         <div class="hero-art">
           <img class="hero-illustration" src="assets/business-card-scan-refined.svg" width="880" height="720" alt="两部手机通过扫描二维码交换电子名片的演示画面">
         </div>
         <div class="proofbar">
-          <p class="proof-label" id="proofbar-title"><strong>深受专业人士信赖</strong></p>
-          <div class="proof-row" role="group" tabindex="0" aria-label="信赖壹脉的品牌；聚焦后可停止滚动并横向查看">
+          <p class="proof-label" id="proofbar-title"><strong>100+ 行业，正在使用壹脉销客智能营销系统</strong></p>
+          <div class="proof-row" role="group" tabindex="0" aria-label="老官网公开客户与行业；聚焦后可停止滚动并横向查看">
             <ul class="proof-track">
-              <li><span class="proof-co">品牌 01</span></li>
-              <li><span class="proof-co">品牌 02</span></li>
-              <li><span class="proof-co">品牌 03</span></li>
-              <li><span class="proof-co">品牌 04</span></li>
-              <li><span class="proof-co">品牌 05</span></li>
-              <li><span class="proof-co">品牌 06</span></li>
-              <li><span class="proof-co">品牌 07</span></li>
-              <li><span class="proof-co">品牌 08</span></li>
+              <li><span class="proof-co">小成家居 · 家装行业</span></li>
+              <li><span class="proof-co">闽南信用社 · 金融行业</span></li>
+              <li><span class="proof-co">成都猫头鹰传媒 · 传媒行业</span></li>
+              <li><span class="proof-co">20000+ 商务共同选择</span></li>
+              <li><span class="proof-co">小成家居 · 家装行业</span></li>
+              <li><span class="proof-co">闽南信用社 · 金融行业</span></li>
+              <li><span class="proof-co">成都猫头鹰传媒 · 传媒行业</span></li>
+              <li><span class="proof-co">60+ 核心功能</span></li>
             </ul>
             <ul class="proof-track proof-track-copy" aria-hidden="true">
-              <li><span class="proof-co">品牌 01</span></li>
-              <li><span class="proof-co">品牌 02</span></li>
-              <li><span class="proof-co">品牌 03</span></li>
-              <li><span class="proof-co">品牌 04</span></li>
-              <li><span class="proof-co">品牌 05</span></li>
-              <li><span class="proof-co">品牌 06</span></li>
-              <li><span class="proof-co">品牌 07</span></li>
-              <li><span class="proof-co">品牌 08</span></li>
+              <li><span class="proof-co">小成家居 · 家装行业</span></li>
+              <li><span class="proof-co">闽南信用社 · 金融行业</span></li>
+              <li><span class="proof-co">成都猫头鹰传媒 · 传媒行业</span></li>
+              <li><span class="proof-co">20000+ 商务共同选择</span></li>
+              <li><span class="proof-co">小成家居 · 家装行业</span></li>
+              <li><span class="proof-co">闽南信用社 · 金融行业</span></li>
+              <li><span class="proof-co">成都猫头鹰传媒 · 传媒行业</span></li>
+              <li><span class="proof-co">60+ 核心功能</span></li>
             </ul>
           </div>
         </div>
@@ -385,96 +534,264 @@
       <section class="scene-section section" id="scenes" aria-labelledby="scenes-title">
         <div class="scene-head">
           <div><h2 class="section-heading" id="scenes-title">一见如故之后，<br>不必就此告别。</h2></div>
-          <p>一段连续影像，三种自然的交换方式。让每次见面，都成为下一次对话的起点。</p>
+          <p>展会、拜访、微信转发——三种最常见的相遇，都能顺手把关系留下来。</p>
         </div>
-        <div class="scene-video" role="img" aria-label="一个连续播放的咖啡馆使用场景视频占位，依次包含手机互扫电子名片、扫描纸质名片、扫描智能手表二维码三个镜头">
-          <span class="play-mark" aria-hidden="true"></span>
-          <strong>真实使用场景视频</strong>
-          <small>一个视频 · 三个连续场景 · 自动播放占位</small>
+        <div class="scene-video" role="img" aria-label="三张脱敏后的真实小程序界面：电子名片主页、名片码分享和客户 AI 洞察">
+          <figure class="scene-shot scene-shot--card"><img src="assets/screenshots/card-home.webp" width="720" height="1184" loading="lazy" alt="脱敏演示数据的电子名片主页"><figcaption>打开名片</figcaption></figure>
+          <figure class="scene-shot scene-shot--qr"><img src="assets/screenshots/qr-share.webp" width="720" height="1114" loading="lazy" alt="脱敏演示码的名片码分享弹窗"><figcaption>扫码分享</figcaption></figure>
+          <figure class="scene-shot scene-shot--ai"><img src="assets/screenshots/ai-insight.webp" width="720" height="1317" loading="lazy" alt="脱敏演示数据的客户 AI 洞察与行为记录"><figcaption>AI 洞察访客</figcaption></figure>
         </div>
         <div class="scene-timestamps" aria-label="同一个视频中的三个连续镜头">
-          <span><b>镜头 01</b>手机互扫，交换电子名片</span>
-          <span><b>镜头 02</b>扫描纸质名片，转为电子联系人</span>
-          <span><b>镜头 03</b>抬起手腕，扫描手表二维码</span>
+          <span><b>界面 01</b>打开名片，介绍与入口都在一屏</span>
+          <span><b>界面 02</b>名片码分享，微信里顺手递出去</span>
+          <span><b>界面 03</b>客户查看，AI 洞察留下行为记录</span>
         </div>
-        <p class="scene-foot">视频素材待提供。此处仅保留一个 16:9 视频位，接入后配置静音自动循环播放与暂停控制。</p>
+        <p class="scene-foot">以上为真实小程序界面，姓名、头像、联系方式与二维码已脱敏替换为演示数据。正式上线时再补 20–30 秒实拍操作视频，效果会更好。</p>
       </section>
 
       <section class="features" id="features" aria-labelledby="features-title">
-        <div class="feature-head"><div><h2 class="section-heading" id="features-title">一张名片，<br>让关系走得更远。</h2></div><p class="section-intro">从初次见面，到读懂意向，再到下一次跟进。每一步，都有回响。</p></div>
+        <div class="feature-head"><div><h2 class="section-heading" id="features-title">一张名片，<br>让关系走得更远。</h2></div><p class="section-intro">分享、雷达、品牌、CRM——下面直接用脱敏后的真实小程序界面演示，不再只靠概念图。</p></div>
         <div class="feature-list">
           <article class="feature-card">
-            <div class="feature-copy"><h3>一张永不用完的名片。</h3><p>不用翻找纸片，不必担心信息过期。你的介绍，始终在手机里，随时分享、随时更新。</p><ul class="feature-points"><li>一键保存到联系人</li><li>再也不用临时找纸笔，记下一个号码</li></ul></div>
-            <div class="feature-art" role="img" aria-label="电子名片展示动画占位"><span class="feature-art-label">电子名片展示 · 动画占位</span></div>
+            <div class="feature-copy"><span class="feature-eyebrow">01 / 分享</span><h3>一张永不用完的名片。</h3><p>不用翻找纸片，不必担心信息过期。微信扫码、转发就能分享，你的介绍始终在手机里，随时更新。</p><ul class="feature-points"><li>扫码 / 转发分享，对方一键保存到联系人</li><li>企业动态、产品、商城与官网入口装进一张名片</li></ul></div>
+            <div class="feature-art">
+            <svg class="feature-svg" viewBox="0 0 560 440" role="img" aria-label="真实电子名片主页与名片码分享界面的动画，姓名头像和二维码已脱敏">
+              <defs><clipPath id="fa1-phone"><rect x="199" y="54" width="162" height="322" rx="25"/></clipPath><clipPath id="fa1-qr"><rect x="390" y="86" width="112" height="142" rx="18"/></clipPath></defs>
+              <circle cx="280" cy="218" r="178" fill="rgba(255,255,255,.34)"/>
+              <circle cx="280" cy="218" r="178" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="1.5" stroke-dasharray="4 9"/>
+              <g class="svg-back-card-a"><rect x="96" y="140" width="190" height="118" rx="18" fill="#fff" opacity=".66"/><rect x="120" y="168" width="82" height="10" rx="5" fill="#b9c9e8"/><rect x="120" y="192" width="118" height="8" rx="4" fill="#d7e2f4"/><rect x="120" y="212" width="96" height="8" rx="4" fill="#d7e2f4"/></g>
+              <g class="svg-float">
+                <rect x="190" y="45" width="180" height="340" rx="32" fill="#10264f"/>
+                <image href="assets/screenshots/card-home.webp" x="199" y="54" width="162" height="322" preserveAspectRatio="xMidYMin slice" clip-path="url(#fa1-phone)"/>
+              </g>
+              <circle class="svg-share-ring" cx="446" cy="108" r="34" fill="none" stroke="#2759d6" stroke-width="3"/>
+              <circle class="svg-share-ring delay" cx="446" cy="108" r="34" fill="none" stroke="#2759d6" stroke-width="3"/>
+              <g class="svg-float-delay">
+                <rect x="384" y="80" width="124" height="154" rx="22" fill="#fff"/>
+                <image href="assets/screenshots/qr-share.webp" x="390" y="86" width="112" height="142" preserveAspectRatio="xMidYMin slice" clip-path="url(#fa1-qr)"/>
+                <rect x="396" y="242" width="100" height="38" rx="19" fill="#092c7e"/><text x="446" y="267" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">微信转发</text>
+              </g>
+              <g class="svg-check-pop"><circle cx="374" cy="326" r="29" fill="#1d9d78"/><path d="M361 326l9 9 18-21" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
+              <path class="svg-infinity" d="M104 392c42-38 82 38 124 0s82-38 124 0 58 27 86 7" fill="none" stroke="#2759d6" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+              <text class="svg-small" x="280" y="426" text-anchor="middle">真实界面 · 脱敏演示数据</text>
+            </svg>
+          </div>
           </article>
           <article class="feature-card">
-            <div class="feature-copy"><h3>对方有没有兴趣，<br>别靠猜。</h3><p>谁看过你的名片、关注了哪些内容，线索不再散落在记忆里。更懂对方，才能在恰当的时候再次开口。</p><ul class="feature-points"><li>访客记录，及时发现关注你的人</li><li>行为洞察，辅助判断跟进方向</li></ul></div>
-            <div class="feature-art" role="img" aria-label="访客追踪和行为洞察动画占位"><span class="feature-art-label">访客与行为洞察 · 动画占位</span></div>
+            <div class="feature-copy"><span class="feature-eyebrow">02 / 雷达</span><h3>对方有没有兴趣，<br>别靠猜。</h3><p>谁看过名片、看了什么、看了几次，雷达都会留下记录。更懂对方，才能在恰当的时候再次开口。</p><ul class="feature-points"><li>访客通知 + 行为记录，重要访问及时提醒</li><li>用户画像与意向标签，辅助判断跟进顺序</li></ul></div>
+            <div class="feature-art">
+            <svg class="feature-svg" viewBox="0 0 560 440" role="img" aria-label="真实客户 AI 洞察界面被雷达扫描，访客行为依次出现的动画，姓名头像和电话已脱敏">
+              <defs><clipPath id="fa2-phone"><rect x="214" y="54" width="132" height="286" rx="22"/></clipPath></defs>
+              <circle cx="280" cy="198" r="176" fill="rgba(255,255,255,.34)"/>
+              <circle class="svg-radar-ring" cx="280" cy="198" r="150" fill="none" stroke="#1d8a76" stroke-width="2.5"/>
+              <circle class="svg-radar-ring delay" cx="280" cy="198" r="150" fill="none" stroke="#1d8a76" stroke-width="2.5"/>
+              <circle class="svg-radar-ring delay2" cx="280" cy="198" r="150" fill="none" stroke="#1d8a76" stroke-width="2.5"/>
+              <circle cx="280" cy="198" r="112" fill="none" stroke="rgba(29,138,118,.28)" stroke-width="1.5"/>
+              <circle cx="280" cy="198" r="72" fill="none" stroke="rgba(29,138,118,.28)" stroke-width="1.5"/>
+              <g class="svg-radar-sweep"><path d="M280 198 L280 48 A150 150 0 0 1 386 92 Z" fill="rgba(29,138,118,.18)"/><line x1="280" y1="198" x2="280" y2="48" stroke="#1d8a76" stroke-width="3" stroke-linecap="round"/></g>
+              <g class="svg-float">
+                <rect x="205" y="45" width="150" height="304" rx="29" fill="#10264f"/>
+                <image href="assets/screenshots/ai-insight.webp" x="214" y="54" width="132" height="286" preserveAspectRatio="xMidYMin slice" clip-path="url(#fa2-phone)"/>
+              </g>
+              <g class="svg-visitor"><rect x="42" y="78" width="132" height="54" rx="18" fill="#fff"/><circle cx="70" cy="105" r="13" fill="#e3f4ef"/><circle cx="70" cy="105" r="5" fill="#1d8a76"/><text class="svg-label" x="92" y="111">查看名片</text></g>
+              <g class="svg-visitor delay"><rect x="386" y="104" width="132" height="54" rx="18" fill="#fff"/><rect x="408" y="120" width="24" height="22" rx="5" fill="#e3f4ef"/><path d="M413 136l6-7 5 5 4-4 4 6" fill="none" stroke="#1d8a76" stroke-width="2.5" stroke-linecap="round"/><text class="svg-label" x="442" y="138">浏览产品</text></g>
+              <g class="svg-visitor delay2"><rect x="372" y="276" width="146" height="54" rx="18" fill="#092c7e"/><circle cx="402" cy="303" r="13" fill="rgba(255,255,255,.16)"/><path d="M396 297c1 8 5 12 12 13l3-5-6-3-2 2c-2-1-3-3-4-5l2-2-3-5z" fill="#fff"/><text x="424" y="309" font-size="15" font-weight="700" fill="#fff">留下电话</text></g>
+              <g><rect x="92" y="360" width="376" height="52" rx="18" fill="#fff"/><text class="svg-small" x="116" y="382">意向标签</text><rect x="116" y="392" width="250" height="9" rx="4.5" fill="#e2eee9"/><rect class="svg-intent-bar" x="116" y="392" width="250" height="9" rx="4.5" fill="#1d8a76"/><text x="392" y="394" font-size="15" font-weight="800" fill="#14705f">高意向</text></g>
+            </svg>
+          </div>
           </article>
           <article class="feature-card">
-            <div class="feature-copy"><h3>第一印象，<br>从来不该千篇一律。</h3><p>选择适合自己的版式，调整名片上的每个细节。你是什么样，名片就可以是什么样。</p><ul class="feature-points"><li>多种名片模板，自由呈现个人风格</li><li>内容更新后，展示同步焕新</li></ul></div>
-            <div class="feature-art" role="img" aria-label="电子名片自定义模板动画占位"><span class="feature-art-label">名片模板切换 · 动画占位</span></div>
+            <div class="feature-copy"><span class="feature-eyebrow">03 / 品牌</span><h3>第一印象，<br>从来不该千篇一律。</h3><p>企业统一品牌，员工保留个人风格。版式、内容和入口都能调整，你是什么样，名片就可以是什么样。</p><ul class="feature-points"><li>多种名片模板，团队形象统一又不呆板</li><li>移动官网、企业动态、产品中心同步展示</li></ul></div>
+            <div class="feature-art">
+            <svg class="feature-svg" viewBox="0 0 560 440" role="img" aria-label="个人简介标签、名片模板和名片主页三张真实界面展开的动画，姓名头像和联系方式已脱敏">
+              <defs>
+                <clipPath id="fa3-left"><rect x="78" y="124" width="164" height="232" rx="24"/></clipPath>
+                <clipPath id="fa3-center"><rect x="198" y="64" width="164" height="286" rx="27"/></clipPath>
+                <clipPath id="fa3-right"><rect x="318" y="124" width="164" height="232" rx="24"/></clipPath>
+              </defs>
+              <circle cx="280" cy="212" r="178" fill="rgba(255,255,255,.34)"/>
+              <g class="svg-template-left">
+                <rect x="70" y="116" width="180" height="248" rx="28" fill="#fff"/>
+                <image href="assets/screenshots/intro-tags.webp" x="78" y="124" width="164" height="232" preserveAspectRatio="xMidYMin slice" clip-path="url(#fa3-left)"/>
+              </g>
+              <g class="svg-template-right">
+                <rect x="310" y="116" width="180" height="248" rx="28" fill="#fff"/>
+                <image href="assets/screenshots/card-home.webp" x="318" y="124" width="164" height="232" preserveAspectRatio="xMidYMin slice" clip-path="url(#fa3-right)"/>
+              </g>
+              <g class="svg-template-center">
+                <rect x="190" y="56" width="180" height="302" rx="31" fill="#fff"/>
+                <image href="assets/screenshots/template-card.webp" x="198" y="64" width="164" height="286" preserveAspectRatio="xMidYMin slice" clip-path="url(#fa3-center)"/>
+              </g>
+              <g><circle class="svg-swatch" cx="206" cy="398" r="15" fill="#2759d6" stroke="#fff" stroke-width="4"/><circle class="svg-swatch delay" cx="280" cy="398" r="15" fill="#7b5ca8" stroke="#fff" stroke-width="4"/><circle class="svg-swatch delay2" cx="354" cy="398" r="15" fill="#1d8a76" stroke="#fff" stroke-width="4"/></g>
+              <path d="M104 72l5 14 14 5-14 5-5 14-5-14-14-5 14-5z" fill="#7b5ca8" opacity=".75"/>
+              <path d="M456 60l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" fill="#2759d6" opacity=".7"/>
+            </svg>
+          </div>
           </article>
           <article class="feature-card">
-            <div class="feature-copy"><h3>从握手到成交，<br>中间有迹可循。</h3><p>把见面时的线索，带进团队的日常。通过 CRM 记录互动、梳理机会，让下一次跟进有备而来。</p><ul class="feature-points"><li>集中管理联系人与跟进记录</li><li>了解销售进展与活动转化表现</li></ul></div>
-            <div class="feature-art" role="img" aria-label="CRM客户跟进流程动画占位"><span class="feature-art-label">CRM 跟进流程 · 动画占位</span></div>
+            <div class="feature-copy"><span class="feature-eyebrow">04 / CRM</span><h3>从握手到成交，<br>中间有迹可循。</h3><p>把见面时的线索带进团队日常：标签、跟进、排行和转化都在后台，客户资源沉淀为企业资产。</p><ul class="feature-points"><li>智能 CRM + Boss 雷达，进展一目了然</li><li>销售离职，客户资源也留在企业池</li></ul></div>
+            <div class="feature-art">
+            <svg class="feature-svg" viewBox="0 0 560 440" role="img" aria-label="客户从相遇、留资、跟进到成交，并沉淀到名片夹和团队成员界面的动画，姓名和头像已脱敏">
+              <defs>
+                <clipPath id="fa4-folder"><rect x="72" y="202" width="188" height="176" rx="20"/></clipPath>
+                <clipPath id="fa4-team"><rect x="300" y="202" width="188" height="176" rx="20"/></clipPath>
+              </defs>
+              <circle cx="280" cy="218" r="178" fill="rgba(255,255,255,.34)"/>
+              <path class="svg-pipeline-path" d="M92 112 C170 72 222 138 280 112 C338 86 390 138 468 96" fill="none" stroke="#2759d6" stroke-width="4" stroke-linecap="round"/>
+              <g font-size="14" font-weight="700" fill="#17345f" text-anchor="middle">
+                <g class="svg-node-pulse"><circle cx="92" cy="112" r="27" fill="#fff"/><circle cx="92" cy="104" r="8" fill="#2759d6"/><path d="M78 124c4-11 24-11 28 0" fill="none" stroke="#2759d6" stroke-width="5" stroke-linecap="round"/></g><text x="92" y="162">相遇</text>
+                <g class="svg-node-pulse"><circle cx="204" cy="94" r="27" fill="#fff"/><rect x="190" y="82" width="28" height="24" rx="5" fill="#e8efff"/><path d="M196 90h16M196 98h11" stroke="#2759d6" stroke-width="3" stroke-linecap="round"/></g><text x="204" y="144">留资</text>
+                <g class="svg-node-pulse"><circle cx="316" cy="102" r="27" fill="#fff"/><path d="M302 96h28v18h-18l-8 8v-8h-2z" fill="#e8efff" stroke="#2759d6" stroke-width="2.5" stroke-linejoin="round"/></g><text x="316" y="152">跟进</text>
+                <g class="svg-node-pulse"><circle cx="428" cy="90" r="27" fill="#1d9d78"/><path d="M415 90l9 9 18-20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g><text x="428" y="140">成交</text>
+              </g>
+              <g class="svg-pipeline-token"><circle cx="92" cy="112" r="11" fill="#f2b544" stroke="#fff" stroke-width="4"/></g>
+              <g class="svg-kanban-card">
+                <rect x="64" y="194" width="204" height="192" rx="24" fill="#fff"/>
+                <image href="assets/screenshots/card-folder.webp" x="72" y="202" width="188" height="176" preserveAspectRatio="xMidYMin slice" clip-path="url(#fa4-folder)"/>
+                <rect x="118" y="342" width="96" height="34" rx="17" fill="#092c7e"/><text x="166" y="365" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">名片夹</text>
+              </g>
+              <g class="svg-kanban-card delay">
+                <rect x="292" y="194" width="204" height="192" rx="24" fill="#fff"/>
+                <image href="assets/screenshots/team-members.webp" x="300" y="202" width="188" height="176" preserveAspectRatio="xMidYMin slice" clip-path="url(#fa4-team)"/>
+                <rect x="346" y="342" width="96" height="34" rx="17" fill="#14705f"/><text x="394" y="365" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">团队成员</text>
+              </g>
+              <g><rect class="svg-chart-bar" x="472" y="330" width="14" height="54" rx="5" fill="#2759d6"/><rect class="svg-chart-bar delay" x="492" y="312" width="14" height="72" rx="5" fill="#1d8a76"/><rect class="svg-chart-bar delay2" x="512" y="292" width="14" height="92" rx="5" fill="#f2b544"/></g>
+              <text class="svg-small" x="280" y="420" text-anchor="middle">真实界面 · 姓名与头像已脱敏</text>
+            </svg>
+          </div>
           </article>
         </div>
       </section>
 
+
+      <section class="upcoming" id="upcoming" aria-labelledby="upcoming-title">
+        <div class="upcoming-head">
+          <div><span class="upcoming-eyebrow">NEW FEATURES / 新功能</span><h2 class="section-heading" id="upcoming-title">名片更简单，<br>资料有地方放。</h2></div>
+          <p>创建名片先降门槛，云盘空间再把专业资料沉淀下来。第一次见面更轻，之后的每一次分享也更有分量。</p>
+        </div>
+        <div class="upcoming-grid">
+          <article class="upcoming-card upcoming-card--drive">
+            <span class="upcoming-status">资料上云 · 一键分享</span>
+            <h3>云盘空间：把专业资料，装进一张名片。</h3>
+            <p>产品视频、案例图片、方案文章统一上云，分组管理、保存草稿；需要时整份资料或单个文件一键微信分享给客户。PC CRM 与小程序资料保持一致，团队维护一次，员工随手调用。</p>
+            <ul class="upcoming-points"><li>视频 / 图片 / 文章</li><li>分组与草稿箱</li><li>整份或单文件分享</li><li>容量可扩容</li><li>PC 与移动端一致</li></ul>
+            <div class="upcoming-visual" aria-hidden="true">
+              <svg class="upcoming-svg" viewBox="0 0 620 250">
+                <path class="drive-upload" d="M92 196 C190 120 300 190 398 112 C455 68 520 92 566 62" fill="none" stroke="#2759d6" stroke-width="4" stroke-linecap="round"/>
+                <g class="drive-file"><rect x="34" y="92" width="132" height="118" rx="22" fill="#fff"/><rect x="54" y="112" width="92" height="58" rx="14" fill="#dbeafe"/><path d="M92 128l30 14-30 14z" fill="#2759d6"/><text x="100" y="194" text-anchor="middle" font-size="15" font-weight="700" fill="#17345f">产品视频</text></g>
+                <g class="drive-file delay"><rect x="196" y="58" width="132" height="118" rx="22" fill="#fff"/><rect x="216" y="78" width="92" height="58" rx="14" fill="#dcfce7"/><circle cx="240" cy="98" r="9" fill="#1d9d78"/><path d="M222 130l24-22 18 16 14-12 24 18z" fill="#1d9d78" opacity=".72"/><text x="262" y="160" text-anchor="middle" font-size="15" font-weight="700" fill="#17345f">案例图片</text></g>
+                <g class="drive-file delay2"><rect x="358" y="92" width="132" height="118" rx="22" fill="#fff"/><rect x="380" y="112" width="88" height="10" rx="5" fill="#7b5ca8"/><rect x="380" y="136" width="72" height="8" rx="4" fill="#d8c7ff"/><rect x="380" y="154" width="80" height="8" rx="4" fill="#e9e2fb"/><text x="424" y="194" text-anchor="middle" font-size="15" font-weight="700" fill="#17345f">方案文章</text></g>
+                <g><circle cx="552" cy="62" r="38" fill="#092c7e"/><path d="M534 62h30M552 44l18 18-18 18" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><text x="552" y="126" text-anchor="middle" font-size="14" font-weight="800" fill="#092c7e">分享给客户</text></g>
+                <g><rect x="92" y="222" width="436" height="14" rx="7" fill="rgba(255,255,255,.72)"/><rect x="92" y="222" width="286" height="14" rx="7" fill="#2759d6"/></g>
+              </svg>
+            </div>
+          </article>
+          <article class="upcoming-card upcoming-card--create">
+            <span class="upcoming-status">个人 / 企业分流</span>
+            <h3>创建名片简化：先有名片，再慢慢完善。</h3>
+            <p>个人使用不必先创建企业，可直接用微信头像和昵称生成名片初版，公司信息选填；企业使用则在创建企业后一键生成默认名片。再选模板、看优秀案例、预览分享卡片，头像还支持自动抠图。</p>
+            <ul class="upcoming-points"><li>个人免建企业</li><li>微信头像昵称生成</li><li>模板与案例预览</li><li>头像自动抠图</li><li>分享卡片预览</li></ul>
+            <div class="upcoming-visual" aria-hidden="true">
+              <svg class="upcoming-svg" viewBox="0 0 540 250">
+                <defs><clipPath id="upcoming-create-card"><rect x="356" y="28" width="118" height="178" rx="20"/></clipPath></defs>
+                <path class="drive-upload" d="M92 128 C168 82 250 168 348 112" fill="none" stroke="#7b5ca8" stroke-width="4" stroke-linecap="round"/>
+                <g class="create-step"><rect x="24" y="72" width="128" height="112" rx="24" fill="#fff"/><circle cx="62" cy="112" r="20" fill="#ede9fe"/><text x="62" y="120" text-anchor="middle" font-size="18" font-weight="800" fill="#7b5ca8">个</text><text x="100" y="120" font-size="16" font-weight="800" fill="#17345f">个人</text><circle cx="62" cy="152" r="20" fill="#e0f2fe"/><text x="62" y="160" text-anchor="middle" font-size="18" font-weight="800" fill="#2759d6">企</text><text x="100" y="160" font-size="16" font-weight="800" fill="#17345f">企业</text></g>
+                <g class="create-step delay"><rect x="188" y="58" width="128" height="128" rx="28" fill="#fff"/><circle cx="252" cy="104" r="30" fill="#1d9d78"/><path d="M232 104c6-16 34-16 40 0" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="252" cy="94" r="10" fill="#fff"/><text x="252" y="162" text-anchor="middle" font-size="15" font-weight="800" fill="#17345f">微信头像昵称</text></g>
+                <g class="create-step delay2">
+                  <rect x="348" y="20" width="134" height="194" rx="25" fill="#fff"/>
+                  <image href="assets/screenshots/template-card.webp" x="356" y="28" width="118" height="178" preserveAspectRatio="xMidYMin slice" clip-path="url(#upcoming-create-card)"/>
+                  <rect x="372" y="214" width="86" height="34" rx="17" fill="#7b5ca8"/><text x="415" y="237" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">预览分享</text>
+                </g>
+              </svg>
+            </div>
+          </article>
+        </div>
+        <p class="upcoming-note">云盘容量与扩容权益以实际套餐配置为准。</p>
+      </section>
+
       <section class="cases" id="stories" aria-labelledby="stories-title">
-        <div class="cases-head"><div><h2 class="section-heading" id="stories-title">当他们把名片，<br>装进了手机。</h2></div><p>先看改变，再听他们讲述。以下内容仅用于展示案例卡片的版式与表达方式。</p></div>
+        <div class="cases-head"><div><h2 class="section-heading" id="stories-title">当他们把名片，<br>装进了手机。</h2></div><p>客户名称与行业来自老官网公开案例。先看他们如何使用，再决定你的团队从哪一步开始。</p></div>
         <div class="case-grid">
           <article class="case-card">
-            <div class="case-top"><span>成都猫头鹰传媒公司</span><span class="sample-tag">演示数据</span></div>
-            <p class="case-quote">“联系人同步更顺畅，拓展人脉不再被重复录入打断。”</p>
-            <div class="case-metrics" aria-label="案例数据">
-              <div class="case-metric"><strong>65%</strong><span>减少人工数据录入</span></div>
-              <div class="case-metric"><strong>70%</strong><span>更好的后续跟进</span></div>
-              <div class="case-metric case-metric--money"><strong>￥ 11,500</strong><span>一年节省</span></div>
+            <div class="case-top"><span>成都猫头鹰传媒公司</span><span class="sample-tag">传媒行业</span></div>
+            <p class="case-quote">传媒团队把企业动态、产品案例和联系方式装进同一张名片，见面之后，还能知道对方看过什么。</p>
+            <div class="case-metrics" aria-label="使用场景">
+              <div class="case-metric"><strong>企业动态</strong><span>案例持续展示</span></div>
+              <div class="case-metric"><strong>访客雷达</strong><span>查看记录通知</span></div>
+              <div class="case-metric"><strong>IM 沟通</strong><span>非好友也能聊</span></div>
             </div>
             <div class="case-bottom">
-              <div class="case-person"><span class="avatar" aria-hidden="true">王</span><div><strong>王潇</strong><small>市场营销总监 · 演示人物</small></div></div>
+              <div class="case-person"><span class="avatar" aria-hidden="true">传</span><div><strong>传媒行业团队</strong><small>老官网公开案例 · 场景整理</small></div></div>
               <a class="case-link" href="case-detail.html">阅读案例研究 <span class="arrow" aria-hidden="true">↗</span></a>
             </div>
           </article>
           <article class="case-card">
-            <div class="case-top"><span>小成家居</span><span class="sample-tag">演示数据</span></div>
-            <p class="case-quote">“从交换名片到管理客户，整个过程终于能连成一条线。”</p>
-            <div class="case-metrics case-metrics--two" aria-label="案例数据">
-              <div class="case-metric"><strong>20小时</strong><span>节省了一个月</span></div>
-              <div class="case-metric"><strong>50%</strong><span>后续跟进时间较短</span></div>
+            <div class="case-top"><span>小成家居</span><span class="sample-tag">家装行业</span></div>
+            <p class="case-quote">从门店、展会到上门拜访，客户看过的产品和聊过的话题，都能回到同一条跟进线上。</p>
+            <div class="case-metrics" aria-label="使用场景">
+              <div class="case-metric"><strong>产品中心</strong><span>家居产品展示</span></div>
+              <div class="case-metric"><strong>客户标签</strong><span>按需求整理</span></div>
+              <div class="case-metric"><strong>Boss 雷达</strong><span>团队进展可见</span></div>
             </div>
             <div class="case-bottom">
-              <div class="case-person"><span class="avatar" aria-hidden="true">王</span><div><strong>王潇</strong><small>区域负责人 · 演示人物</small></div></div>
+              <div class="case-person"><span class="avatar" aria-hidden="true">家</span><div><strong>家装行业团队</strong><small>老官网公开案例 · 场景整理</small></div></div>
               <a class="case-link" href="case-home.html">阅读案例研究 <span class="arrow" aria-hidden="true">↗</span></a>
             </div>
           </article>
           <article class="case-card">
-            <div class="case-top"><span>成都猫头鹰传媒</span><span class="sample-tag">演示数据</span></div>
-            <p class="case-quote">“有了自己的名片样子，客户和合作伙伴更容易记住我们。”</p>
-            <div class="case-metrics case-metrics--two" aria-label="案例数据">
-              <div class="case-metric"><strong>100%</strong><span>纸卡消失了</span></div>
-              <div class="case-metric"><strong>42%</strong><span>后续活动</span></div>
+            <div class="case-top"><span>闽南信用社</span><span class="sample-tag">金融行业</span></div>
+            <p class="case-quote">网点、拜访和活动现场使用统一电子名片，客户经理的每一次介绍，都能沉淀为团队资产。</p>
+            <div class="case-metrics" aria-label="使用场景">
+              <div class="case-metric"><strong>统一名片</strong><span>团队形象一致</span></div>
+              <div class="case-metric"><strong>访客通知</strong><span>重要访问提醒</span></div>
+              <div class="case-metric"><strong>客户沉淀</strong><span>资源留在企业池</span></div>
             </div>
             <div class="case-bottom">
-              <div class="case-person"><span class="avatar" aria-hidden="true">周</span><div><strong>周毅</strong><small>IT 经理 · 演示人物</small></div></div>
+              <div class="case-person"><span class="avatar" aria-hidden="true">金</span><div><strong>金融行业团队</strong><small>老官网公开案例 · 场景整理</small></div></div>
               <a class="case-link" href="case-identity.html">阅读案例研究 <span class="arrow" aria-hidden="true">↗</span></a>
             </div>
           </article>
         </div>
-        <p class="disclaimer">注：公司名称、人物、引述及所有统计数据仅按需求稿制作视觉演示，不代表真实客户评价或已验证的业务成果；正式使用前请核实数据并取得授权。</p>
+        <p class="disclaimer">注：客户名称与行业整理自壹脉销客老官网公开页面；卡片中的使用方式为行业场景化整理，不冒充客户原话或已核实成效。正式发布前请再次确认授权，并补入真实数据。</p>
+      </section>
+
+
+      <section class="service section" id="service" aria-labelledby="service-title">
+        <div class="service-head">
+          <div><span class="service-eyebrow">AI + 小程序 + CRM</span><h2 class="section-heading" id="service-title">不止一张名片，<br>是一套获客系统。</h2></div>
+          <p>海外电子名片解决“怎么交换”，壹脉再往前一步：把获客、转化、裂变和团队管理接成闭环。</p>
+        </div>
+        <div class="system-grid">
+          <article class="system-card"><span>01</span><h3>智能名片</h3><p>电子名片、在线商城、企业动态、移动官网、企业招聘与高级表单，一张名片多维展示。</p></article>
+          <article class="system-card"><span>02</span><h3>雷达追踪</h3><p>访客轨迹、互动记录、访问排名与服务通知，谁在关注你，及时知道。</p></article>
+          <article class="system-card"><span>03</span><h3>裂变商城</h3><p>多级分销、好友拼团、限时秒杀与优惠券，让老客户也能带来新客户。</p></article>
+          <article class="system-card"><span>04</span><h3>企业管理</h3><p>Boss 雷达、销售排行、跟进查询与客户沉淀，团队进展和客户资产都在后台。</p></article>
+        </div>
+        <div class="service-bottom">
+          <div class="service-panel">
+            <h3>多种合作方式</h3>
+            <div class="service-chips"><span>系统租用</span><span>贴牌定制</span><span>独立部署</span><span>出售源码</span><span>代理加盟</span><span>部署上线</span></div>
+            <p>企业自用、本地服务商交付、品牌 OEM，都可以按自己的节奏开始。</p>
+          </div>
+          <div class="service-panel">
+            <h3>服务支持</h3>
+            <p>专业客服、运营指导、解决方案与技术支持；老官网标注 5×12 小时在线技术指导与高频迭代。</p>
+            <div class="service-hotline"><a href="tel:02865731131">028-65731131</a><a href="tel:17380144191">17380144191</a><a href="tel:18081916514">18081916514</a></div>
+          </div>
+        </div>
       </section>
 
       <section class="faq section" id="faq" aria-labelledby="faq-title">
         <div class="faq-side"><h2 id="faq-title">现在还有疑问？<br>我们慢慢聊。</h2><p>关于创建、分享和管理电子名片，你关心的事，都可以从这里开始了解。</p></div>
         <div class="faq-list">
           <details open><summary>我不太懂技术，也能设置好吗？</summary><p>可以。填写基本信息后，就能开始制作名片；如果需要设计或配置上的帮助，可以联系服务团队。演示页面尚未接入客服入口。</p></details>
-          <details><summary>对方需要安装应用才能查看吗？</summary><p>设计方案支持通过二维码分享名片，对方使用手机扫码即可查看；具体的小程序和设备兼容方式，以上线版本的实际功能为准。</p></details>
-          <details><summary>它能和 CRM 一起使用吗？</summary><p>首页方案包含壹脉 CRM 的联系人管理与跟进能力，便于团队把新认识的人纳入后续工作。与其他 CRM 的对接范围，需要根据正式产品能力确认。</p></details>
+          <details><summary>对方需要安装应用或硬件吗？</summary><p>不需要额外硬件。壹脉以微信小程序名片为核心，扫码或转发即可分享；对方查看、保存和继续沟通，都在手机里完成。</p></details>
+          <details><summary>它和普通电子名片有什么不同？</summary><p>普通电子名片主要解决交换；壹脉把智能名片、客户雷达、裂变商城和企业管理做成一套系统，从获客、转化到客户沉淀都能接上。</p></details>
           <details><summary>电子名片和传统名片有什么不同？</summary><p>纸质名片完成的是一次交换；电子名片还能持续更新信息、展示更多内容，并为后续联系留下线索。不必反复印刷，也更容易在手机里找回那次相遇。</p></details>
-          <details><summary>使用电子名片，有哪些好处？</summary><p>随身携带，随时分享；信息变化时方便更新；对方也更容易保存你的联系方式。对于团队来说，联系人和跟进信息可以更有序地留存。</p></details>
-          <p class="faq-more">还有其他问题？请阅读<a href="faq.html">完整常见问题解答</a>或<button type="button" data-demo-faq="chat">开始在线聊天</button>。</p>
+          <details><summary>可以贴牌、独立部署或买源码吗？</summary><p>可以。老官网提供系统租用、贴牌定制、独立部署、代理加盟、出售源码与部署上线等合作方式，适合企业自用和服务商交付。</p></details>
+            <details><summary>云盘空间可以放什么资料？</summary><p>云盘空间支持视频、图片和文章统一上云，可分组管理、保存草稿，并将整份资料或单个文件通过微信分享给客户；PC CRM 与小程序资料保持一致，容量可扩容。具体容量与权益以实际套餐配置为准。</p></details>
+          <details><summary>创建名片必须先创建企业吗？</summary><p>简化后的创建流程区分个人使用和企业使用：个人可直接用微信头像和昵称生成名片初版，公司信息选填；企业创建完成后可一键生成默认名片，再选择模板并预览分享卡片。</p></details>
+        <p class="faq-more">还有其他问题？请阅读<a href="faq.html">完整常见问题解答</a>或<button type="button" data-demo-faq="chat">开始在线聊天</button>。</p>
         </div>
       </section>
 
@@ -493,8 +810,8 @@
   </main>
 
   <footer class="wrap footer">
-    <div class="footer-main"><div><a class="brand" href="#top" aria-label="壹脉销客，回到页面顶部"><span class="brand-mark" aria-hidden="true">壹</span><span class="brand-name">壹脉销客<small>让相遇有下文</small></span></a><p class="footer-slogan">让每一次相遇，<br>都成为下一段关系的开始。</p></div><div class="footer-links"><div><strong>探索壹脉</strong><a href="#features">产品亮点</a><a href="#scenes">使用场景</a><a href="stories.html">客户故事</a></div><div><strong>了解更多</strong><a href="faq.html">常见问题</a><a href="#start">开始体验</a></div></div></div>
-    <div class="footer-bottom"><span>© 2026 壹脉销客 · 官网首页视觉 Demo</span><span>素材、案例、数据与注册入口均为演示占位，非正式上线页面。</span></div>
+    <div class="footer-main"><div><a class="brand" href="#top" aria-label="壹脉销客，回到页面顶部"><span class="brand-mark" aria-hidden="true">壹</span><span class="brand-name">壹脉销客<small>让相遇有下文</small></span></a><p class="footer-slogan">让每一次相遇，<br>都成为下一段关系的开始。</p></div><div class="footer-links"><div><strong>探索壹脉</strong><a href="#features">产品亮点</a><a href="#scenes">使用场景</a><a href="stories.html">客户故事</a></div><div><strong>了解更多</strong><a href="#service">合作方式</a><a href="faq.html">常见问题</a><a href="#start">开始体验</a></div><div><strong>联系壹脉</strong><a href="tel:02865731131">028-65731131</a><a href="tel:17380144191">17380144191</a><a href="tel:18081916514">18081916514</a></div></div></div>
+    <div class="footer-bottom"><span>© 2026 壹脉销客 · 新版官网</span><span>客户与产品信息整理自老官网；注册入口接入前，按钮仍为演示。</span></div>
   </footer>
   <div class="demo-toast" id="demo-toast" role="status" aria-live="polite"></div>
   <script>
