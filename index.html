@@ -470,6 +470,26 @@
     .closing-chip-c { left: auto; right: 26px; bottom: 48px; }
     @media (max-width: 900px) { .closing-hand { margin: 0 22px 22px; min-height: 420px; border-radius: 24px; } }
 
+
+    /* 首页结尾方案一：交互演示闭环（与故事页手图完全区分） */
+    .closing-demo { position: relative; align-self: center; justify-self: center; width: min(340px, 86vw); margin: 44px 70px 44px 0; }
+    .demo-phone { position: relative; width: 300px; max-width: 100%; height: 580px; margin: auto; border-radius: 44px; background: #10131c; padding: 12px; box-shadow: 0 42px 84px rgba(0,0,0,.42); transform: rotate(3deg); }
+    .demo-phone img { position: absolute; inset: 12px; width: calc(100% - 24px); height: calc(100% - 24px); object-fit: cover; object-position: top; border-radius: 34px; opacity: 0; transition: opacity .55s ease; }
+    .demo-phone img.on { opacity: 1; }
+    .demo-notify, .demo-crm { position: absolute; z-index: 3; background: #fff; color: #122040; border-radius: 18px; box-shadow: 0 24px 48px rgba(0,0,0,.28); opacity: 0; transform: translateY(14px); transition: opacity .45s ease, transform .45s ease; pointer-events: none; }
+    .demo-notify { right: -118px; top: 54px; width: 300px; padding: 17px 20px; }
+    .demo-notify b { color: #14705f; }
+    .demo-notify div, .demo-crm small { margin-top: 6px; color: #58677f; font-size: 14px; line-height: 1.6; }
+    .demo-crm { right: -92px; bottom: 58px; padding: 16px 20px; font-weight: 900; }
+    .demo-crm small { display: block; font-weight: 600; }
+    .demo-notify.show, .demo-crm.show { opacity: 1; transform: translateY(0); }
+    .demo-steps { display: flex; flex-wrap: wrap; gap: 9px; margin: 34px 0 0; padding: 0; list-style: none; }
+    .demo-steps button { padding: 9px 14px; border: 0; border-radius: 999px; background: rgba(255,255,255,.13); color: #dbe7ff; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; transition: background .3s ease, color .3s ease; }
+    .demo-steps button.on { background: #1d9d78; color: #fff; }
+    .demo-caption { min-height: 28px; margin: 16px 0 0 !important; color: #9db9ee !important; font-size: 14px !important; }
+    @media (max-width: 1100px) { .demo-notify { right: -40px; } .demo-crm { right: -24px; } .closing-demo { margin-right: 30px; } }
+    @media (max-width: 900px) { .closing-demo { margin: 6px auto 48px; } .demo-phone { height: 540px; } .demo-notify { right: -8px; width: 260px; } .demo-crm { right: -4px; } }
+
     .footer { padding: 70px 5px 36px; }
     .footer-main { display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; }
     .footer .brand-name { font-size: 24px; }
@@ -980,22 +1000,34 @@
         </div>
       </section>
 
-      <section class="closing section" id="start" aria-labelledby="closing-title" data-hand-parallax>
+      <section class="closing section" id="start" aria-labelledby="closing-title">
         <div class="closing-visual">
           <div class="closing-card">
             <div class="closing-orbit" aria-hidden="true"></div>
             <div class="closing-copy">
               <span class="closing-kicker">壹脉电子名片</span>
               <h2 id="closing-title">下一次见面，<br>换个方式认识。</h2>
-              <p>个人免建企业，微信头像昵称快速生成；资料装进云盘，客户查看有雷达，关系沉淀在团队里。</p>
+              <p>扫码打开、保存联系人、查看云盘资料，你立刻收到雷达通知，客户自动进入跟进列表。</p>
               <div class="closing-actions"><button class="btn" type="button" data-demo-cta>立即体验你的电子名片 <span class="arrow" aria-hidden="true">↗</span></button><button class="closing-quote" type="button" data-quote="企业版">获取报价</button></div>
-              <ul class="closing-points"><li>个人免建企业</li><li>云盘一键分享</li><li>客户沉淀企业池</li></ul>
+              <ol class="demo-steps" aria-label="演示步骤">
+                <li><button type="button" data-step="0">1 扫码打开</button></li>
+                <li><button type="button" data-step="1">2 保存联系人</button></li>
+                <li><button type="button" data-step="2">3 查看资料</button></li>
+                <li><button type="button" data-step="3">4 雷达通知</button></li>
+                <li><button type="button" data-step="4">5 CRM 跟进</button></li>
+              </ol>
+              <p class="demo-caption" id="demo-caption" aria-live="polite"></p>
             </div>
-            <div class="closing-hand">
-              <img src="assets/hand-holding-card.webp" width="900" height="1188" alt="一只手捏着深蓝色壹脉电子名片" loading="lazy">
-              <span class="closing-chip closing-chip-a" aria-hidden="true">微信转发</span>
-              <span class="closing-chip closing-chip-b" aria-hidden="true">云盘分享资料</span>
-              <span class="closing-chip closing-chip-c" aria-hidden="true">客户雷达通知</span>
+            <div class="closing-demo" aria-hidden="true">
+              <div class="demo-phone">
+                <img src="assets/screenshots/qr-share.webp" alt="">
+                <img src="assets/screenshots/card-home.webp" alt="">
+                <img src="assets/screenshots/template-card.webp" alt="">
+                <img src="assets/screenshots/ai-insight.webp" alt="">
+                <img src="assets/screenshots/card-folder.webp" alt="">
+              </div>
+              <div class="demo-notify" id="demo-notify"><b>● 客户雷达</b><div>陈晓正在查看你的方案资料<br>刚刚 · 已停留 2 分钟</div></div>
+              <div class="demo-crm" id="demo-crm">已进入 CRM 跟进列表<small>高意向 · 建议今天回访</small></div>
             </div>
           </div>
         </div>
@@ -1070,19 +1102,34 @@
     })();
   </script>
 
+
   <script>
     (function(){
-      var section=document.querySelector('[data-hand-parallax]');
-      if(!section||window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      var ticking=false;
-      function clamp(v,a,b){return Math.min(b,Math.max(a,v));}
-      function update(){ ticking=false; var r=section.getBoundingClientRect(); var vh=window.innerHeight||document.documentElement.clientHeight;
-        var progress=clamp((vh-r.top)/(vh+r.height),0,1); var c=(progress-.5)*2;
-        section.style.setProperty('--hand-y',(c*68).toFixed(1)+'px');
-        section.style.setProperty('--chip-y',(c*-28).toFixed(1)+'px');
-        section.style.setProperty('--hand-rotate',(c*2).toFixed(2)+'deg'); }
-      function req(){ if(!ticking){ticking=true;requestAnimationFrame(update);} }
-      addEventListener('scroll',req,{passive:true}); addEventListener('resize',req); update();
+      var section=document.getElementById('start'); if(!section) return;
+      var imgs=section.querySelectorAll('.demo-phone img');
+      var btns=section.querySelectorAll('.demo-steps button');
+      var caption=document.getElementById('demo-caption');
+      var notify=document.getElementById('demo-notify');
+      var crm=document.getElementById('demo-crm');
+      var texts=['对方扫码，名片直接打开，不用装 App。','一键保存联系人，电话微信都在里面。','云盘里的方案、案例、文章，对方慢慢看。','他看什么、看多久，雷达立刻通知你。','客户自动进入 CRM，跟进不再靠记忆。'];
+      var cur=0, timer=null, visible=false;
+      var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function show(i){ cur=i;
+        imgs.forEach(function(im,k){ im.classList.toggle('on',k===i); });
+        btns.forEach(function(b,k){ b.classList.toggle('on',k===i); });
+        caption.textContent=texts[i];
+        notify.classList.toggle('show',i===3);
+        crm.classList.toggle('show',i===4);
+      }
+      function play(){ if(reduced||timer||!visible) return; timer=setInterval(function(){ show((cur+1)%5); },2400); }
+      function stop(){ if(timer){ clearInterval(timer); timer=null; } }
+      btns.forEach(function(b){ b.addEventListener('click',function(){ show(+b.getAttribute('data-step')); stop(); play(); }); });
+      section.addEventListener('mouseenter',stop);
+      section.addEventListener('mouseleave',play);
+      show(2);
+      if('IntersectionObserver' in window){
+        new IntersectionObserver(function(es){ es.forEach(function(e){ visible=e.isIntersecting; if(visible){ show(0); play(); } else stop(); }); },{threshold:.35}).observe(section);
+      } else { visible=true; play(); }
     })();
   </script>
 </body>
