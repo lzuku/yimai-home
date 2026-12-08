@@ -444,6 +444,32 @@
     }
     @media (max-width: 520px) { .closing-copy { padding: 40px 26px 28px; } .closing-hand { min-height: 400px; } .closing-chip { font-size: 12px; padding: 8px 11px; } }
 
+
+    /* 首页结尾与故事页结尾做出差别：深蓝底、镜像手、反向视差、转化型文案 */
+    .closing { background: #fff; }
+    .closing-card { background: linear-gradient(115deg, #071c51 0%, #0a2f7d 58%, #1644aa 100%); border-color: #0a2f7d; color: #fff; box-shadow: 0 30px 64px rgba(7,28,81,.28); }
+    .closing-orbit { border-color: rgba(255,255,255,.16); }
+    .closing-orbit::before { border-color: rgba(255,255,255,.12); }
+    .closing-kicker { color: #b9c8e8; }
+    .closing-kicker::before { background: #fff; color: var(--navy-deep); }
+    .closing-kicker::after { background: rgba(255,255,255,.35); }
+    .closing h2 { color: #fff; }
+    .closing p { color: #c9d8f5; }
+    .closing .btn { background: #fff; color: var(--navy-deep); }
+    .closing .btn:hover { background: #dbeafe; color: var(--navy-deep); }
+    .closing-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: auto; }
+    .closing-actions .btn { margin-top: 0; }
+    .closing-quote { min-height: 52px; padding: 0 24px; border: 1px solid rgba(255,255,255,.45); border-radius: 100px; background: transparent; color: #fff; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+    .closing-quote:hover { background: rgba(255,255,255,.12); }
+    .closing-points { display: flex; flex-wrap: wrap; gap: 18px; margin: 26px 0 0; padding: 0; list-style: none; color: #9db9ee; font-size: 13px; font-weight: 700; }
+    .closing-points li::before { content: "✓ "; color: #34d399; }
+    .closing-hand { margin: 28px 28px 28px 0; min-height: 464px; border-radius: 28px; box-shadow: 0 24px 48px rgba(0,0,0,.28); }
+    .closing-hand img { object-position: 50% 88%; transform: translateY(var(--hand-y, 0px)) rotate(var(--hand-rotate, 0deg)) scale(1.08) scaleX(-1); }
+    .closing-chip-a { left: auto; right: 22px; top: 52px; }
+    .closing-chip-b { right: auto; left: 20px; top: 168px; }
+    .closing-chip-c { left: auto; right: 26px; bottom: 48px; }
+    @media (max-width: 900px) { .closing-hand { margin: 0 22px 22px; min-height: 420px; border-radius: 24px; } }
+
     .footer { padding: 70px 5px 36px; }
     .footer-main { display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; }
     .footer .brand-name { font-size: 24px; }
@@ -961,14 +987,15 @@
             <div class="closing-copy">
               <span class="closing-kicker">壹脉电子名片</span>
               <h2 id="closing-title">下一次见面，<br>换个方式认识。</h2>
-              <p>递出一张名片只是开始。对方扫码、保存、查看产品，你收到雷达通知，再把这次相遇带进下一次沟通。</p>
-              <button class="btn" type="button" data-demo-cta>立即体验你的电子名片 <span class="arrow" aria-hidden="true">↗</span></button>
+              <p>个人免建企业，微信头像昵称快速生成；资料装进云盘，客户查看有雷达，关系沉淀在团队里。</p>
+              <div class="closing-actions"><button class="btn" type="button" data-demo-cta>立即体验你的电子名片 <span class="arrow" aria-hidden="true">↗</span></button><button class="closing-quote" type="button" data-quote="企业版">获取报价</button></div>
+              <ul class="closing-points"><li>个人免建企业</li><li>云盘一键分享</li><li>客户沉淀企业池</li></ul>
             </div>
             <div class="closing-hand">
               <img src="assets/hand-holding-card.webp" width="900" height="1188" alt="一只手捏着深蓝色壹脉电子名片" loading="lazy">
-              <span class="closing-chip closing-chip-a" aria-hidden="true">扫码交换</span>
-              <span class="closing-chip closing-chip-b" aria-hidden="true">保存联系人</span>
-              <span class="closing-chip closing-chip-c" aria-hidden="true">雷达通知 · 跟进提醒</span>
+              <span class="closing-chip closing-chip-a" aria-hidden="true">微信转发</span>
+              <span class="closing-chip closing-chip-b" aria-hidden="true">云盘分享资料</span>
+              <span class="closing-chip closing-chip-c" aria-hidden="true">客户雷达通知</span>
             </div>
           </div>
         </div>
@@ -1051,9 +1078,9 @@
       function clamp(v,a,b){return Math.min(b,Math.max(a,v));}
       function update(){ ticking=false; var r=section.getBoundingClientRect(); var vh=window.innerHeight||document.documentElement.clientHeight;
         var progress=clamp((vh-r.top)/(vh+r.height),0,1); var c=(progress-.5)*2;
-        section.style.setProperty('--hand-y',(c*-68).toFixed(1)+'px');
-        section.style.setProperty('--chip-y',(c*28).toFixed(1)+'px');
-        section.style.setProperty('--hand-rotate',(c*-2).toFixed(2)+'deg'); }
+        section.style.setProperty('--hand-y',(c*68).toFixed(1)+'px');
+        section.style.setProperty('--chip-y',(c*-28).toFixed(1)+'px');
+        section.style.setProperty('--hand-rotate',(c*2).toFixed(2)+'deg'); }
       function req(){ if(!ticking){ticking=true;requestAnimationFrame(update);} }
       addEventListener('scroll',req,{passive:true}); addEventListener('resize',req); update();
     })();
