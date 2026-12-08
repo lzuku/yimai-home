@@ -427,6 +427,23 @@
     .closing .btn { min-height: 52px; margin-top: auto; padding: 0 24px; border: 0; border-radius: 100px; background: var(--navy); color: var(--white); font-size: 15px; gap: 20px; }
     .closing .btn:hover { background: #1644aa; color: var(--white); }
 
+
+    .closing-card { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 36px; min-height: 520px; padding: 0 0 0 60px; }
+    .closing-copy { display: flex; flex-direction: column; align-items: flex-start; padding: 54px 0; }
+    .closing-hand { position: relative; align-self: stretch; min-height: 520px; overflow: hidden; border-radius: 0 32px 32px 0; }
+    .closing-hand img { position: absolute; inset: -70px 0; width: 100%; height: calc(100% + 140px); object-fit: cover; object-position: 50% 72%; transform: translateY(var(--hand-y, 0px)) rotate(var(--hand-rotate, 0deg)) scale(1.04); will-change: transform; }
+    .closing-chip { position: absolute; z-index: 2; padding: 9px 14px; border-radius: 999px; background: rgba(255,255,255,.92); color: var(--navy-deep); font-size: 13px; font-weight: 800; box-shadow: 0 12px 28px rgba(7,28,81,.16); transform: translateY(var(--chip-y, 0px)); will-change: transform; }
+    .closing-chip::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: #1d9d78; }
+    .closing-chip-a { left: 22px; top: 64px; }
+    .closing-chip-b { right: 20px; top: 150px; }
+    .closing-chip-c { left: 26px; bottom: 54px; }
+    @media (max-width: 900px) {
+      .closing-card { grid-template-columns: 1fr; gap: 0; padding: 0 !important; min-height: 0; }
+      .closing-copy { padding: 44px 36px 30px; }
+      .closing-hand { min-height: 440px; border-radius: 0 0 26px 26px; }
+    }
+    @media (max-width: 520px) { .closing-copy { padding: 40px 26px 28px; } .closing-hand { min-height: 400px; } .closing-chip { font-size: 12px; padding: 8px 11px; } }
+
     .footer { padding: 70px 5px 36px; }
     .footer-main { display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; }
     .footer .brand-name { font-size: 24px; }
@@ -937,14 +954,22 @@
         </div>
       </section>
 
-      <section class="closing section" id="start" aria-labelledby="closing-title">
+      <section class="closing section" id="start" aria-labelledby="closing-title" data-hand-parallax>
         <div class="closing-visual">
           <div class="closing-card">
             <div class="closing-orbit" aria-hidden="true"></div>
-            <span class="closing-kicker">壹脉电子名片</span>
-            <h2 id="closing-title">下一次见面，<br>换个方式认识。</h2>
-            <p>免费创建你的电子名片，让每次相遇都有下文。</p>
-            <button class="btn" type="button" data-demo-cta>立即体验你的电子名片 <span class="arrow" aria-hidden="true">↗</span></button>
+            <div class="closing-copy">
+              <span class="closing-kicker">壹脉电子名片</span>
+              <h2 id="closing-title">下一次见面，<br>换个方式认识。</h2>
+              <p>递出一张名片只是开始。对方扫码、保存、查看产品，你收到雷达通知，再把这次相遇带进下一次沟通。</p>
+              <button class="btn" type="button" data-demo-cta>立即体验你的电子名片 <span class="arrow" aria-hidden="true">↗</span></button>
+            </div>
+            <div class="closing-hand">
+              <img src="assets/hand-holding-card.webp" width="900" height="1188" alt="一只手捏着深蓝色壹脉电子名片" loading="lazy">
+              <span class="closing-chip closing-chip-a" aria-hidden="true">扫码交换</span>
+              <span class="closing-chip closing-chip-b" aria-hidden="true">保存联系人</span>
+              <span class="closing-chip closing-chip-c" aria-hidden="true">雷达通知 · 跟进提醒</span>
+            </div>
           </div>
         </div>
       </section>
@@ -1015,6 +1040,22 @@
         var f=btn.getAttribute('data-filter');
         document.querySelectorAll('.tpl-card').forEach(function(c){ c.classList.toggle('hide', f!=='全部' && c.getAttribute('data-cat')!==f); });
       }); });
+    })();
+  </script>
+
+  <script>
+    (function(){
+      var section=document.querySelector('[data-hand-parallax]');
+      if(!section||window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var ticking=false;
+      function clamp(v,a,b){return Math.min(b,Math.max(a,v));}
+      function update(){ ticking=false; var r=section.getBoundingClientRect(); var vh=window.innerHeight||document.documentElement.clientHeight;
+        var progress=clamp((vh-r.top)/(vh+r.height),0,1); var c=(progress-.5)*2;
+        section.style.setProperty('--hand-y',(c*-68).toFixed(1)+'px');
+        section.style.setProperty('--chip-y',(c*28).toFixed(1)+'px');
+        section.style.setProperty('--hand-rotate',(c*-2).toFixed(2)+'deg'); }
+      function req(){ if(!ticking){ticking=true;requestAnimationFrame(update);} }
+      addEventListener('scroll',req,{passive:true}); addEventListener('resize',req); update();
     })();
   </script>
 </body>
